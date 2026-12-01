@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#222}code{display:block;padding:12px;background:#f3f3f3;word-break:break-all}</style></head>
+<body><h1>Return Stolen History uploader</h1>
+<p id="msg">No sign-in code in this address.</p><code id="code" hidden></code>
+<p><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<script>
+// The sign-in code is shown only to the person who just signed in; it is single-use, expires within minutes and is useless without the app's secret.
+const q = new URLSearchParams(location.search), c = q.get('code'), e = q.get('error_description') || q.get('error');
+if (c) { document.getElementById('msg').textContent = 'Signed in. Copy this one-time code into the "TikTok connect" job on GitHub (it expires in a few minutes):'; const el = document.getElementById('code'); el.textContent = c; el.hidden = false; }
+else if (e) document.getElementById('msg').textContent = 'Sign-in was not completed: ' + e;
+</script></body></html>
