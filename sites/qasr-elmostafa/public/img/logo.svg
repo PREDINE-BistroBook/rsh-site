@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Qasr El-Mostafa">
+  <circle cx="50" cy="50" r="48" fill="#fbf8f1"/>
+  <circle cx="50" cy="50" r="44.5" fill="none" stroke="#b08a4e" stroke-width="2"/>
+  <g fill="#2f2b29">
+    <path d="M50 16.5l2.4 3.6l-2.4 3.6l-2.4-3.6Z"/>
+    <rect x="49.3" y="23" width="1.4" height="4"/>
+    <path d="M35.5 50c0-9.5 8.5-13 11.5-17c1.6-2.2 2.4-4 3-6c.6 2 1.4 3.8 3 6c3 4 11.5 7.5 11.5 17Z"/>
+    <path d="M18 44v-6h3v2.5h2.2V38h3v2.5h2.2V38h3v6Z"/><path d="M68.6 44v-6h3v2.5h2.2V38h3v2.5h2.2V38h3v6Z"/>
+    <rect x="19" y="44" width="12" height="35"/><rect x="69" y="44" width="12" height="35"/>
+    <path d="M31 58v-4.5h2.6v2h2.6v-2h2.6v2h2.6v-2h2.6v2h2.6v-2h2.6v2h2.6v-2h2.6v2h2.6v-2h2.6v2h2.6v-2h2.6v4.5Z"/>
+    <rect x="31" y="58" width="38" height="21"/>
+    <rect x="34.5" y="49.5" width="31" height="3" rx="1"/>
+    <rect x="15" y="79" width="70" height="4.5" rx="1"/>
+  </g>
+  <g fill="#fbf8f1">
+    <path d="M44.5 79V69c0-3.4 2.5-5.8 5.5-7.3c3 1.5 5.5 3.9 5.5 7.3V79Z"/>
+    <path d="M34.5 73v-6c0-1.8 1.2-3 2.5-3.8c1.3.8 2.5 2 2.5 3.8v6Z"/><path d="M60.5 73v-6c0-1.8 1.2-3 2.5-3.8c1.3.8 2.5 2 2.5 3.8v6Z"/>
+    <path d="M23 56v-5c0-1.4.9-2.4 2-3c1.1.6 2 1.6 2 3v5Z"/><path d="M73 56v-5c0-1.4.9-2.4 2-3c1.1.6 2 1.6 2 3v5Z"/>
+    <path d="M23 70v-5c0-1.4.9-2.4 2-3c1.1.6 2 1.6 2 3v5Z"/><path d="M73 70v-5c0-1.4.9-2.4 2-3c1.1.6 2 1.6 2 3v5Z"/>
+  </g>
+  <g fill="#b08a4e"><circle cx="50" cy="43.5" r="1.6"/></g>
+</svg>

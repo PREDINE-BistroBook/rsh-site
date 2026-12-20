@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المنيو · قصر المصطفى</title>
+<meta name="description" content="منيو قصر المصطفى واطلب أونلاين: توصيل أو استلام، والدفع كاش عند الاستلام.">
+<meta name="theme-color" content="#2b2725">
+<link rel="icon" href="favicon.ico"><link rel="icon" href="img/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"></header>
+<div class="chips"><div class="in" id="chips"></div></div>
+<div class="notice" id="notice" hidden></div>
+<div class="modebar" id="modebar" hidden></div>
+<main id="sections"></main>
+<footer class="foot"><img src="img/logo.svg" alt="" width="54" height="54"><div id="foot"></div></footer>
+<div class="bar" id="bar"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h"><div class="pane" id="pane"></div></div>
+<script src="app.js"></script>
+<script>
+(async function () {
+  const D = Qasr, T = D.T, esc = D.esc, I = D.ICON;
+  const qs = new URLSearchParams(location.search);
+  const TABLE = qs.get("t"), KEY = qs.get("k");
+  const tq = () => (TABLE ? `?t=${encodeURIComponent(TABLE)}&k=${encodeURIComponent(KEY || "")}` : "");
+  let data = await D.menu(tq());
+  // "table": ordering from the QR on a table; "online": delivery / pickup from anywhere; null: browse only
+  const mode = () => (TABLE ? (data.table_ok && data.site.ordering ? "table" : null) : data.site.online && (data.site.delivery || data.site.pickup) && !data.offline ? "online" : null);
+  const CART = TABLE ? "qasr_cart_t" + TABLE : "qasr_cart", MINE = TABLE ? "qasr_orders_t" + TABLE : "qasr_orders";
+  let cart = JSON.parse(localStorage.getItem(CART) || "{}");          // { "itemId|sizeId": qty }
+  let mine = JSON.parse(localStorage.getItem(MINE) || "[]");          // [{ id, token, at }]
+  mine = mine.filter((o) => Date.now() - o.at < (TABLE ? 12 : 48) * 3600e3);
+  let me = JSON.parse(localStorage.getItem("qasr_me") || "{}");      // the guest's own details, kept on this phone only
+  const saveCart = () => localStorage.setItem(CART, JSON.stringify(cart));
+  const saveMine = () => localStorage.setItem(MINE, JSON.stringify(mine));
+  const saveMe = () => localStorage.setItem("qasr_me", JSON.stringify(me));
+  const index = () => new Map(data.menu.categories.flatMap((c) => c.items.map((i) => [i.id, { i, c }])));
+  const sizeName = (s) => (s ? T(s.en, s.ar) : "");
+  const ST = { new: ["Received", "الطلب وصل"], preparing: ["Being prepared", "بيتحضر"], ready: ["Ready", "جاهز"], out: ["On the way", "في الطريق"], served: ["Served", "اتقدم"], cancelled: ["Cancelled", "اتلغى"] };
+  const stName = (o) => o.channel === "delivery" && o.status === "served" ? T("Delivered", "اتسلم") : o.channel === "pickup" && o.status === "ready" ? T("Ready for pickup", "جاهز للاستلام") : o.channel === "pickup" && o.status === "served" ? T("Collected", "اتستلم") : T(...(ST[o.status] || [o.status, o.status]));
+
+  // ---------- the menu ----------
+  function render() {
+    const m = mode();
+    D.header("menu", TABLE && data.table_ok ? `<span class="tablepill">${T("Table", "ترابيزة")} ${esc(TABLE)}</span>` : "");
+    document.title = T("Menu & order online · Qasr El-Mostafa", "المنيو والطلب أونلاين · قصر المصطفى");
+    const cats = data.menu.categories, s = data.site;
+    document.getElementById("chips").innerHTML = cats.map((c) => `<a href="#${esc(c.id)}">${esc(T(c.en, c.ar))}</a>`).join("");
+    let msg = "";
+    if (TABLE && data.table_ok === false) msg = T("This table code isn't valid any more. Please ask the staff for help.", "كود الترابيزة ده مش شغال. من فضلك اسأل حد من الطاقم.");
+    else if (TABLE && data.table_ok && !s.ordering) msg = T("Ordering from the table is paused right now: please order from the waiter.", "الطلب من الترابيزة متوقف دلوقتي، اطلب من الويتر.");
+    else if (!TABLE && data.offline) msg = T("Preview: ordering works once the site is live.", "معاينة: الطلب بيشتغل لما الموقع يكون أونلاين.");
+    else if (!TABLE && !m) msg = T("Online ordering is paused right now.", "الطلب أونلاين متوقف دلوقتي.") + (s.phone ? " " + T(`Call us on ${s.phone} to order.`, `كلمنا على ${s.phone} واطلب.`) : "");
+    const n = document.getElementById("notice"); n.hidden = !msg; n.innerHTML = msg ? `<div>${esc(msg)}</div>` : "";
+    const mb = document.getElementById("modebar");
+    mb.hidden = m !== "online";
+    if (m === "online") {
+      const bits = [];
+      if (s.delivery) bits.push(`${I.bike.replace("<svg", '<svg width="18" height="18" style="vertical-align:-4px"')} <b>${T("Delivery", "توصيل")}</b>${s.areas.length ? "" : s.delivery_fee ? " · " + D.money(s.delivery_fee * 100) : ""}${s.min_order ? " · " + T("min. ", "حد أدنى ") + D.money(s.min_order * 100) : ""}`);
+      if (s.pickup) bits.push(`<b>${T("Pickup", "استلام من المطعم")}</b>`);
+      bits.push(T("Cash on delivery", "الدفع كاش عند الاستلام"));
+      if (s.eta_min) bits.push(T(`About ${s.eta_min} min`, `حوالي ${s.eta_min} دقيقة`));
+      mb.innerHTML = bits.map((b) => `<span>${b}</span>`).join("<span aria-hidden=\"true\">·</span>");
+    }
+    document.getElementById("sections").innerHTML = cats.map((c) => `<section class="msec" id="${esc(c.id)}"><div class="mhead"><h2>${esc(T(c.en, c.ar))}</h2><span class="alt" lang="${D.lang === "ar" ? "en" : "ar"}">${esc(D.lang === "ar" ? c.en : c.ar)}</span>${T(c.note_en, c.note_ar) ? `<p class="note">${esc(T(c.note_en, c.note_ar))}</p>` : ""}</div>
+      <div class="items">${c.items.map((i) => itemHtml(i, c, m)).join("")}</div></section>`).join("");
+    document.getElementById("foot").textContent = T("All prices in Egyptian pounds.", "جميع الأسعار بالجنيه المصري.") + (m === "table" && (s.service_pct || s.vat_pct) ? " " + T(`Service ${s.service_pct}% and VAT ${s.vat_pct}% are added on the bill.`, `بيتضاف ${s.service_pct}% خدمة و${s.vat_pct}% ضريبة على الفاتورة.`) : "");
+    bar(); spy();
+  }
+  function itemHtml(i, c, m) {
+    const can = !!m && !i.soldout, alt = D.lang === "ar" ? i.en : i.ar, desc = T(i.desc_en, i.desc_ar);
+    let price = "", act = "", sizes = "";
+    if (i.prices) {
+      sizes = `<div class="sizes">${(c.sizes || []).filter((s) => i.prices[s.id]).map((s) => {
+        const k = i.id + "|" + s.id, q = cart[k] || 0;
+        return can ? `<button class="sz" type="button" data-plus="${esc(k)}" aria-label="${esc(T(`Add ${i.en}, ${s.en}`, `أضف ${i.ar} ${s.ar}`))}"><span class="plus" aria-hidden="true">+</span>${esc(sizeName(s))} <span class="p">${D.money(i.prices[s.id])}</span>${q ? `<span class="n">×${q}</span>` : ""}</button>`
+          : `<span class="sz">${esc(sizeName(s))} <span class="p">${D.money(i.prices[s.id])}</span></span>`;
+      }).join("")}</div>`;
+    } else {
+      price = D.money(i.price);
+      const k = i.id + "|", q = cart[k] || 0;
+      if (can) act = q ? `<span class="step"><button type="button" data-minus="${esc(k)}" aria-label="${T("One less", "واحد أقل")}">−</button><span aria-live="polite">${q}</span><button type="button" data-plus="${esc(k)}" aria-label="${T("One more", "واحد كمان")}">+</button></span>`
+        : `<button class="add" type="button" data-plus="${esc(k)}" aria-label="${esc(T("Add " + i.en, "أضف " + i.ar))}">+</button>`;
+    }
+    return `<div class="it ${i.soldout ? "out" : ""}" id="i-${esc(i.id)}">${i.img ? `<img class="thumb" src="${esc(i.img)}" alt="" loading="lazy" width="72" height="72">` : ""}<div class="nm" data-out="${T("Sold out", "خلصان")}">${esc(T(i.en, i.ar))}<span class="alt" lang="${D.lang === "ar" ? "en" : "ar"}">${esc(alt)}</span></div>
+      <div class="pr">${price}</div>${desc ? `<div class="ds">${esc(desc)}</div>` : ""}${act ? `<div class="act">${act}</div>` : ""}${sizes}</div>`;
+  }
+  function refreshItem(id) {
+    const hit = index().get(id), el = document.getElementById("i-" + id);
+    if (hit && el) {
+      const had = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset.plus || document.activeElement.dataset.minus : null;
+      el.outerHTML = itemHtml(hit.i, hit.c, mode());
+      if (had) { const again = document.getElementById("i-" + id).querySelector(`[data-plus="${CSS.escape(had)}"],[data-minus="${CSS.escape(had)}"]`) || document.getElementById("i-" + id).querySelector("[data-plus]"); again && again.focus(); }
+    }
+    bar();
+  }
+  function bump(k, d) {
+    cart[k] = Math.max(0, Math.min(20, (cart[k] || 0) + d)); if (!cart[k]) delete cart[k];
+    saveCart(); refreshItem(k.split("|")[0]); if (sheetOpen === "cart") cartLinesView();
+    if (d > 0) { const l = lines().find((x) => x.k === k); if (l) D.toast(T(`Added: ${l.it.en}${l.size ? " · " + l.size.en : ""}`, `اتضاف: ${l.it.ar}${l.size ? " · " + l.size.ar : ""}`)); }
+  }
+  document.addEventListener("click", (e) => {
+    const p = e.target.closest("[data-plus]"), mi = e.target.closest("[data-minus]");
+    if (p) bump(p.dataset.plus, 1);
+    if (mi) bump(mi.dataset.minus, -1);
+  });
+
+  // cart lines with prices from the menu (the server prices the order again, from its own copy)
+  function lines() {
+    const map = index();
+    return Object.entries(cart).map(([k, qty]) => {
+      const [id, sid] = k.split("|"), hit = map.get(id);
+      if (!hit || hit.i.soldout) return null;
+      const size = sid ? (hit.c.sizes || []).find((s) => s.id === sid) : null;
+      const unit = sid ? hit.i.prices?.[sid] : hit.i.price;
+      return unit ? { k, it: hit.i, size, qty, unit } : null;
+    }).filter(Boolean);
+  }
+  const subtotal = () => lines().reduce((a, l) => a + l.qty * l.unit, 0);
+
+  // ---------- the bar at the bottom ----------
+  function bar() {
+    const b = document.getElementById("bar"), m = mode();
+    const ls = lines(), n = ls.reduce((a, l) => a + l.qty, 0);
+    let h = "";
+    if (mine.length || m === "table") h += `<button class="btn ghost" type="button" id="b-mine" style="background:var(--card)">${m === "table" && !mine.length ? T("Waiter / bill", "الويتر / الحساب") : T("My orders", "طلباتي")}</button>`;
+    if (m && n) h += `<button class="btn" type="button" id="b-cart">${T("Your order", "طلبك")} (${n}) · ${D.money(subtotal())}</button>`;
+    b.innerHTML = h;
+    const c = document.getElementById("b-cart"), mm = document.getElementById("b-mine");
+    if (c) c.onclick = () => open("cart");
+    if (mm) mm.onclick = () => open("mine");
+  }
+
+  // ---------- the sheet: cart & checkout, my orders, the table bill ----------
+  let sheetOpen = null, poll = null, lastFocus = null;
+  const sheet = document.getElementById("sheet"), pane = document.getElementById("pane");
+  function open(which) {
+    if (!sheetOpen) lastFocus = document.activeElement;
+    sheetOpen = which; sheet.classList.add("open"); document.body.style.overflow = "hidden";
+    (which === "cart" ? cartView : which === "bill" ? billView : mineView)();
+    clearInterval(poll); if (which !== "cart") poll = setInterval(() => (sheetOpen === "bill" ? billView : mineView)(true), 8000);
+  }
+  function close() { sheet.classList.remove("open"); document.body.style.overflow = ""; sheetOpen = null; clearInterval(poll); lastFocus && lastFocus.focus && lastFocus.focus(); }
+  sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".x")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetOpen) close(); });
+  const head = (title) => `<button class="x" type="button" aria-label="${T("Close", "إغلاق")}">✕</button><h3 id="sheet-h">${title}</h3>`;
+  const lineName = (l) => `<b>${esc(T(l.it.en, l.it.ar))}</b>${l.size ? `<small>${esc(sizeName(l.size))}</small>` : ""}`;
+
+  function cartView() {
+    const m = mode(), s = data.site;
+    if (!me.channel || !s[me.channel]) me.channel = s.delivery ? "delivery" : "pickup";
+    const tableNote = `<label class="f" for="note">${T("Anything the kitchen should know?", "ملاحظة للمطبخ؟")}</label><textarea id="note" rows="2" maxlength="300" placeholder="${T("No onions, extra sauce…", "من غير بصل، صوص زيادة…")}"></textarea>
+      <div class="paybox">${I.cash}<span>${T("You pay at the end, at the table or the cashier.", "الحساب في الآخر، على الترابيزة أو الكاشير.")}</span></div>
+      <p class="err" id="err" role="alert"></p><button class="btn" type="button" id="send" style="width:100%">${T("Send to the kitchen", "ابعت الطلب للمطبخ")}</button>`;
+    const online = () => {
+      const both = s.delivery && s.pickup;
+      const areaField = s.areas.length
+        ? `<label class="f" for="area">${T("Area", "المنطقة")}</label><select id="area" required><option value="">${T("Choose your area…", "اختار منطقتك…")}</option>${s.areas.map((a, ix) => `<option value="${ix}" ${String(me.area) === String(ix) ? "selected" : ""}>${esc(T(a.en || a.ar, a.ar))} · ${D.money(a.fee * 100)}</option>`).join("")}</select>`
+        : `<label class="f" for="area">${T("Area", "المنطقة")}</label><input type="text" id="area" maxlength="80" autocomplete="address-level3" value="${esc(me.areaText || "")}" placeholder="${T("e.g. Ain Shams", "مثلاً: عين شمس")}">`;
+      return `<h4>${T("How do you want it?", "تحب تستلم إزاي؟")}</h4>
+        <div class="seg ${both ? "" : "one"}" role="radiogroup" aria-label="${T("Delivery or pickup", "توصيل أو استلام")}">${s.delivery ? `<label><input type="radio" name="ch" value="delivery" ${me.channel === "delivery" ? "checked" : ""}>${I.bike}${T("Delivery", "توصيل")}</label>` : ""}${s.pickup ? `<label><input type="radio" name="ch" value="pickup" ${me.channel === "pickup" ? "checked" : ""}>${I.bag}${T("Pickup", "استلام من المطعم")}</label>` : ""}</div>
+        <label class="f" for="nm">${T("Your name", "اسمك")}</label><input type="text" id="nm" maxlength="60" autocomplete="name" required value="${esc(me.name || "")}">
+        <label class="f" for="ph">${T("Mobile number", "رقم الموبايل")}</label><input type="tel" id="ph" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="01xxxxxxxxx" value="${esc(me.phone || "")}">
+        <div id="addr" ${me.channel === "delivery" ? "" : "hidden"}>${areaField}
+          <label class="f" for="ad">${T("Address", "العنوان بالتفصيل")}</label><textarea id="ad" rows="2" maxlength="300" autocomplete="street-address" placeholder="${T("Street, building, floor, flat, a landmark", "الشارع، رقم العمارة، الدور، الشقة، علامة مميزة")}">${esc(me.address || "")}</textarea></div>
+        <div id="pick" ${me.channel === "pickup" ? "" : "hidden"}>${T(s.address_en, s.address_ar) ? `<p style="margin:10px 0 0">${I.pin.replace("<svg", '<svg width="18" height="18" style="vertical-align:-4px"')} ${esc(T(s.address_en, s.address_ar))}</p>` : ""}</div>
+        <label class="f" for="note">${T("Notes (optional)", "ملاحظات (اختياري)")}</label><textarea id="note" rows="2" maxlength="300" placeholder="${T("No onions, ring the bell twice…", "من غير بصل، اضرب الجرس مرتين…")}"></textarea>
+        <div id="totals"></div>
+        <div class="paybox">${I.cash}<span id="paytxt"></span></div>
+        <p class="err" id="err" role="alert"></p><button class="btn" type="button" id="send" style="width:100%"></button>
+        <p style="color:var(--muted);font-size:13px;margin:10px 0 0">${T("Your name, number and address are used for this order only, and saved on this phone so you don't type them again.", "اسمك ورقمك وعنوانك بيستخدموا للطلب ده بس، ومتسجلين على موبايلك عشان متكتبهمش تاني.")}</p>`;
+    };
+    pane.innerHTML = head(m === "table" ? T("Your order", "طلبك") + ` · ${T("Table", "ترابيزة")} ${esc(TABLE)}` : T("Your order", "طلبك")) + `<div id="lines"></div>` + (lines().length ? (m === "table" ? tableNote : online()) : "");
+    cartLinesView();
+    if (m === "online" && lines().length) {
+      const keep = () => { document.getElementById("err").textContent = ""; me.name = val("nm"); me.phone = val("ph"); me.address = val("ad"); if (s.areas.length) me.area = val("area"); else me.areaText = val("area"); saveMe(); totals(); };
+      pane.querySelectorAll("input,select,textarea").forEach((x) => x.addEventListener("input", keep));
+      pane.querySelectorAll('input[name="ch"]').forEach((r) => (r.onchange = () => { me.channel = r.value; saveMe(); document.getElementById("addr").hidden = r.value !== "delivery"; document.getElementById("pick").hidden = r.value !== "pickup"; totals(); }));
+    }
+    const sb = document.getElementById("send"); if (sb) sb.onclick = m === "table" ? sendTable : sendOnline;
+    totals();
+    pane.querySelector(".x").focus();
+  }
+  const val = (id) => (document.getElementById(id) || {}).value || "";
+  function cartLinesView() {
+    const box = document.getElementById("lines"); if (!box) return;
+    const ls = lines();
+    if (!ls.length) { pane.innerHTML = head(T("Your order", "طلبك")) + `<p>${T("Nothing here yet: tap + next to a dish.", "لسه مفيش حاجة، دوس + جنب أي صنف.")}</p>`; pane.querySelector(".x").focus(); return; }
+    const f = box.contains(document.activeElement) ? document.activeElement : null, fk = f && (f.dataset.plus ? ["plus", f.dataset.plus] : f.dataset.minus ? ["minus", f.dataset.minus] : null);
+    box.innerHTML =ls.map((l) => `<div class="line"><div>${lineName(l)}</div><span class="step"><button type="button" data-minus="${esc(l.k)}" aria-label="${T("One less", "واحد أقل")}">−</button><span>${l.qty}</span><button type="button" data-plus="${esc(l.k)}" aria-label="${T("One more", "واحد كمان")}">+</button></span><span class="p">${D.money(l.qty * l.unit)}</span></div>`).join("") + (mode() === "table" ? `<div class="tot"><span>${T("Total", "الإجمالي")}</span><span>${D.money(subtotal())}</span></div>` : "");
+    if (fk) (box.querySelector(`[data-${fk[0]}="${CSS.escape(fk[1])}"]`) || box.querySelector("button"))?.focus();
+    totals();
+  }
+  function fee() {
+    const s = data.site;
+    if (me.channel !== "delivery") return 0;
+    if (s.areas.length) { const a = s.areas[parseInt(me.area, 10)]; return a ? Math.round(a.fee * 100) : null; }
+    return Math.round((s.delivery_fee || 0) * 100);
+  }
+  function totals() {
+    const box = document.getElementById("totals"); if (!box || mode() !== "online") return;
+    const s = data.site, sub = subtotal(), f = fee(), dl = me.channel === "delivery";
+    const short = dl && s.min_order && sub < s.min_order * 100;
+    box.innerHTML = `<div class="tot small" style="margin-top:12px"><span>${T("Food", "الأكل")}</span><span>${D.money(sub)}</span></div>` +
+      (dl ? `<div class="tot small"><span>${T("Delivery", "التوصيل")}</span><span>${f === null ? T("choose your area", "اختار المنطقة") : f ? D.money(f) : T("free", "مجاني")}</span></div>` : "") +
+      `<div class="tot"><span>${T("Total", "الإجمالي")}</span><span>${D.money(sub + (f || 0))}</span></div>` +
+      (short ? `<p class="err">${T(`Delivery starts from ${D.money(s.min_order * 100)} of food.`, `أقل طلب للتوصيل ${D.money(s.min_order * 100)}.`)}</p>` : "");
+    const pt = document.getElementById("paytxt"); if (pt) pt.textContent = dl ? T("Cash on delivery: pay the driver when your order arrives.", "الدفع كاش عند الاستلام: ادفع للطيار لما الطلب يوصلك.") : T("Pay cash at the restaurant when you pick it up.", "ادفع كاش في المطعم وانت بتستلم.");
+    const sb = document.getElementById("send"); if (sb) { sb.textContent = T("Confirm order", "أكد الطلب") + " · " + D.money(sub + (f || 0)); sb.disabled = !!short; }
+  }
+
+  async function sendOnline() {
+    const s = data.site, err = document.getElementById("err"), sb = document.getElementById("send");
+    const fail = (msg, id) => { err.textContent = msg; if (id) document.getElementById(id)?.focus(); };
+    err.textContent = "";
+    if (val("nm").trim().length < 2) return fail(T("Please write your name.", "من فضلك اكتب اسمك."), "nm");
+    if (!D.phone(val("ph"))) return fail(T("Please write a valid Egyptian mobile number, like 01012345678.", "اكتب رقم موبايل مصري صحيح، زي 01012345678."), "ph");
+    if (me.channel === "delivery") {
+      if (s.areas.length && val("area") === "") return fail(T("Please choose your area.", "من فضلك اختار منطقتك."), "area");
+      if (val("ad").trim().length < 6) return fail(T("Please write the full address.", "من فضلك اكتب العنوان بالتفصيل."), "ad");
+    }
+    sb.disabled = true;
+    try {
+      const r = await D.api("/api/orders", { method: "POST", body: { channel: me.channel, name: val("nm"), phone: val("ph"), area: val("area"), address: val("ad"), note: val("note"), lang: D.lang, items: lines().map((l) => ({ id: l.it.id, size: l.size?.id || null, qty: l.qty })) } });
+      mine.unshift({ id: r.id, token: r.token, at: Date.now() }); saveMine();
+      cart = {}; saveCart(); render(); D.toast(T("Order sent! The restaurant has it.", "تمام! طلبك وصل المطعم.")); open("mine");
+    } catch (e) {
+      sb.disabled = false;
+      const E = {
+        name: T("Please write your name.", "من فضلك اكتب اسمك."), phone: T("Please write a valid Egyptian mobile number.", "اكتب رقم موبايل مصري صحيح."),
+        address: T("Please write the full address.", "من فضلك اكتب العنوان بالتفصيل."), area: T("Please choose your area.", "من فضلك اختار منطقتك."),
+        min_order: T("Your order is below the delivery minimum.", "طلبك أقل من الحد الأدنى للتوصيل."), closed: T("Online ordering just closed. Please call the restaurant.", "الطلب أونلاين اتقفل دلوقتي، كلم المطعم."),
+        slow_down: T("Too many orders from this connection. Please wait a few minutes or call us.", "طلبات كتير من نفس الاتصال، استنى شوية أو كلمنا."),
+      };
+      if (e.message === "soldout") { D.toast(T(`Sorry, ${e.data.en} just sold out.`, `للأسف ${e.data.ar} خلص.`)); data = await D.menu(tq()); render(); cartView(); }
+      else if (e.message === "item" || e.message === "size") { data = await D.menu(tq()); render(); cartView(); fail(T("The menu just changed: please check your order.", "المنيو اتغير، راجع طلبك من فضلك.")); }
+      else fail(E[e.message] || T("That didn't go through. Please try again.", "الطلب موصلش، جرب تاني."));
+    }
+  }
+  async function sendTable() {
+    const s = document.getElementById("send"); s.disabled = true;
+    try {
+      const r = await D.api("/api/orders", { method: "POST", body: { table: TABLE, key: KEY, lang: D.lang, note: val("note"), items: lines().map((l) => ({ id: l.it.id, size: l.size?.id || null, qty: l.qty })) } });
+      mine.unshift({ id: r.id, token: r.token, at: Date.now() }); saveMine();
+      cart = {}; saveCart(); render(); D.toast(T("Sent! The kitchen has your order.", "تمام! طلبك وصل المطبخ.")); open("mine");
+    } catch (e) {
+      s.disabled = false;
+      if (e.message === "soldout") { D.toast(T(`Sorry, ${e.data.en} just sold out.`, `للأسف ${e.data.ar} خلص.`)); data = await D.menu(tq()); render(); cartView(); }
+      else if (e.message === "closed") D.toast(T("Table ordering is paused: please ask the waiter.", "الطلب من الترابيزة متوقف، اطلب من الويتر."));
+      else D.toast(T("That didn't go through. Please try again or call the waiter.", "الطلب موصلش، جرب تاني أو نادي الويتر."));
+    }
+  }
+
+  // ---------- my orders: live status ----------
+  async function mineView(quiet) {
+    const got = await Promise.all(mine.map((o) => D.api(`/api/orders/${o.id}?t=${o.token}`).then((j) => j.order).catch(() => null)));
+    if (sheetOpen !== "mine") return;
+    const orders = got.filter((o) => o && o.kind === "order"), s = data.site;
+    const time = (o) => new Date(o.created_at.replace(" ", "T") + "Z").toLocaleTimeString(D.lang === "ar" ? "ar-EG" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+    const track = (o) => {
+      if (o.status === "cancelled" || o.channel === "table") return "";
+      const at = { new: 0, preparing: 1, ready: 2, out: 2, served: 3 }[o.status] ?? 0;
+      const st = o.channel === "delivery" ? [T("Received", "وصل"), T("Preparing", "بيتحضر"), T("On the way", "في الطريق"), T("Delivered", "اتسلم")] : [T("Received", "وصل"), T("Preparing", "بيتحضر"), T("Ready", "جاهز"), T("Collected", "اتستلم")];
+      return `<div class="track" aria-hidden="true">${st.map((x, ix) => `<span class="${ix < at ? "done" : ix === at ? "now" : ""}">${x}</span>`).join("")}</div>`;
+    };
+    pane.innerHTML = head(T("My orders", "طلباتي")) +
+      (orders.length ? orders.map((o) => `<div class="mine"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>#${esc(o.id.slice(0, 6).toUpperCase())} · ${time(o)}</b><span class="status ${o.status}">${stName(o)}</span></div>${track(o)}
+        ${o.items.map((l) => `<div style="font-size:15px">${l.qty}× ${esc(T(l.en, l.ar))}${l.size_ar ? ` <small style="color:var(--muted)">(${esc(T(l.size_en, l.size_ar))})</small>` : ""}</div>`).join("")}
+        ${o.channel !== "table" ? `<div class="tot small"><span>${o.channel === "delivery" ? T("Delivery to", "توصيل إلى") + " " + esc(o.area || o.address || "") : T("Pickup from the restaurant", "استلام من المطعم")}</span><span></span></div><div class="tot" style="font-size:16px"><span>${T("Total, cash", "الإجمالي كاش")}</span><span>${D.money(o.total)}</span></div>` : ""}</div>`).join("")
+        : `<p>${mode() === "table" ? T("Need something? Call the waiter or ask for the bill from here.", "محتاج حاجة؟ نادي الويتر أو اطلب الحساب من هنا.") : T("No orders yet.", "مفيش طلبات لسه.")}</p>`) +
+      (mode() === "table" ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" type="button" data-call="waiter">${T("Call the waiter", "نادي الويتر")}</button><button class="btn ghost" type="button" data-call="bill">${T("Ask for the bill", "اطلب الحساب")}</button><button class="btn ghost" type="button" id="see-bill">${T("See the bill", "شوف الحساب")}</button></div>`
+        : s.phone ? `<p style="margin-top:12px"><a class="btn ghost" href="${D.tel(s.phone)}">${I.phone} ${T("Call the restaurant", "كلم المطعم")}</a></p>` : "") +
+      (orders.some((o) => ["new", "preparing", "ready", "out"].includes(o.status)) ? `<p style="color:var(--muted);font-size:13px">${T("This updates by itself.", "الصفحة دي بتتحدث لوحدها.")}</p>` : "");
+    pane.querySelectorAll("[data-call]").forEach((b) => (b.onclick = () => call(b.dataset.call)));
+    const sbb = document.getElementById("see-bill"); if (sbb) sbb.onclick = () => open("bill");
+    if (!quiet) pane.querySelector(".x").focus();
+  }
+  async function call(kind) {
+    try { await D.api("/api/orders", { method: "POST", body: { table: TABLE, key: KEY, kind, lang: D.lang } }); D.toast(kind === "bill" ? T("The bill is on its way.", "الحساب جاي حالاً.") : T("A waiter is coming.", "الويتر جاي حالاً.")); }
+    catch (e) { D.toast(T("Couldn't reach the staff, please wave to us.", "مقدرناش نوصل للطاقم، شاور لنا من فضلك.")); }
+  }
+  async function billView(quiet) {
+    let b;
+    try { b = (await D.api(`/api/bill${tq()}`)).bill; } catch (e) { return; }
+    if (sheetOpen !== "bill") return;
+    const ls = {};
+    b.orders.forEach((o) => o.items.forEach((l) => { const k = l.id + "|" + (l.size || ""); ls[k] = ls[k] || { ...l, qty: 0, line: 0 }; ls[k].qty += l.qty; ls[k].line += l.line; }));
+    pane.innerHTML = head(T("The bill", "الحساب") + ` · ${T("Table", "ترابيزة")} ${esc(TABLE)}`) +
+      (Object.values(ls).map((l) => `<div class="line"><span>${l.qty}× ${esc(T(l.en, l.ar))}${l.size_ar ? ` <small style="display:inline">(${esc(T(l.size_en, l.size_ar))})</small>` : ""}</span><span></span><span class="p">${D.money(l.line)}</span></div>`).join("") || `<p>${T("Nothing on the bill yet.", "لسه مفيش حاجة على الحساب.")}</p>`) +
+      (b.service ? `<div class="tot small"><span>${T("Service", "خدمة")} ${b.service_pct}%</span><span>${D.money(b.service)}</span></div>` : "") +
+      (b.vat ? `<div class="tot small"><span>${T("VAT", "ضريبة")} ${b.vat_pct}%</span><span>${D.money(b.vat)}</span></div>` : "") +
+      `<div class="tot"><span>${T("Total", "الإجمالي")}</span><span>${D.money(b.total)}</span></div>
+      <button class="btn" type="button" data-call="bill" style="width:100%">${T("Ask for the bill", "اطلب الحساب")}</button>`;
+    pane.querySelector("[data-call]").onclick = () => call("bill");
+    if (!quiet) pane.querySelector(".x").focus();
+  }
+
+  // highlight the chip of the section on screen
+  let io;
+  function spy() {
+    io && io.disconnect();
+    const chips = [...document.querySelectorAll("#chips a")];
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) chips.forEach((a) => { const on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) { const bar = a.parentElement; bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" }); } }); }), { rootMargin: "-130px 0px -65% 0px" });
+    document.querySelectorAll(".msec").forEach((s) => io.observe(s));
+  }
+  render();
+  // jump to #category or #i-dish once the fonts have settled, so the page doesn't shift under the jump
+  if (location.hash) { const go = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant", block: location.hash.startsWith("#i-") ? "center" : "start" }); go(); document.fonts.ready.then(() => setTimeout(go, 60)); }
+  if (mine.length && qs.get("track")) open("mine");
+  document.addEventListener("qasr:lang", () => { render(); if (sheetOpen) open(sheetOpen); });
+  // keep "sold out" and the ordering switch fresh while the guest browses
+  setInterval(async () => { if (sheetOpen) return; try { const j = await D.menu(tq()); if (!j.offline && (j.menu.ver !== data.menu.ver || JSON.stringify(j.site) !== JSON.stringify(data.site))) { data = j; render(); } } catch (e) {} }, 60000);
+})();
+</script>
+</body>
+</html>

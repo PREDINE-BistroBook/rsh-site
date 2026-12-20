@@ -1,0 +1,2318 @@
+{
+ "name": "Qasr El-Mostafa",
+ "currency": "EGP",
+ "note_ar": "جميع الأسعار بالجنيه المصري",
+ "note_en": "All prices in Egyptian pounds",
+ "categories": [
+  {
+   "id": "soups",
+   "ar": "الشوربة",
+   "en": "Soups",
+   "items": [
+    {
+     "id": "soups-orzo-soup",
+     "ar": "شوربة لسان عصفور",
+     "en": "Orzo soup",
+     "price": 4000
+    },
+    {
+     "id": "soups-lentil-soup",
+     "ar": "شوربة عدس",
+     "en": "Lentil soup",
+     "desc_ar": "شوربة عدس ساخنة مع الخبز المحمص والليمون",
+     "desc_en": "Hot lentil soup with toasted bread and lemon",
+     "price": 4500
+    },
+    {
+     "id": "soups-plain-vegetable-soup",
+     "ar": "شوربه خضار ساده",
+     "en": "Plain vegetable soup",
+     "price": 5000
+    },
+    {
+     "id": "soups-cream-of-mushroom-soup",
+     "ar": "شوربة مشروم بالكريمة",
+     "en": "Cream of mushroom soup",
+     "price": 7500
+    },
+    {
+     "id": "soups-cream-of-chicken-soup",
+     "ar": "شوربة فراخ بالكريمة",
+     "en": "Cream of chicken soup",
+     "price": 9000
+    },
+    {
+     "id": "soups-pigeon-soup-with-pigeon-pieces",
+     "ar": "شوربة حمام بقطع الحمام",
+     "en": "Pigeon soup with pigeon pieces",
+     "price": 12000
+    },
+    {
+     "id": "soups-al-mostafa-soup",
+     "ar": "شوربة المصطفي",
+     "en": "Al Mostafa soup",
+     "desc_ar": "قطع حمام +قطع كوارع",
+     "desc_en": "Pigeon pieces + trotter pieces",
+     "price": 15000
+    },
+    {
+     "id": "soups-trotter-soup",
+     "ar": "شوربة كوارع",
+     "en": "Trotter soup",
+     "desc_ar": "شوربة كوارع +قطع كوارع",
+     "desc_en": "Trotter soup + trotter pieces",
+     "price": 15000
+    },
+    {
+     "id": "soups-shrimp-soup",
+     "ar": "شوربة جمبري",
+     "en": "Shrimp soup",
+     "price": 20000
+    }
+   ]
+  },
+  {
+   "id": "appetizers",
+   "ar": "المقبلات",
+   "en": "Appetizers",
+   "items": [
+    {
+     "id": "appetizers-french-fries",
+     "ar": "بطاطس محمرة",
+     "en": "French fries",
+     "price": 4000
+    },
+    {
+     "id": "appetizers-cheese-sambousek-4-pcs",
+     "ar": "سمبوسك جبنة - 4قطع",
+     "en": "Cheese sambousek (4 pcs)",
+     "price": 6000
+    },
+    {
+     "id": "appetizers-saut-ed-vegetables",
+     "ar": "خضار سوتية",
+     "en": "Sautéed vegetables",
+     "price": 6500
+    },
+    {
+     "id": "appetizers-stuffed-vine-leaves",
+     "ar": "ورق عنب",
+     "en": "Stuffed vine leaves",
+     "price": 7000
+    },
+    {
+     "id": "appetizers-mixed-mahshi",
+     "ar": "محاشي مشكل",
+     "en": "Mixed mahshi",
+     "desc_ar": "باذنجان + فلفل + كوسة",
+     "desc_en": "Eggplant + peppers + zucchini",
+     "price": 7000
+    },
+    {
+     "id": "appetizers-stuffed-cabbage",
+     "ar": "محشي كرنب",
+     "en": "Stuffed cabbage",
+     "price": 7000
+    },
+    {
+     "id": "appetizers-mombar-plate",
+     "ar": "طبق ممبار",
+     "en": "Mombar plate",
+     "price": 8500
+    },
+    {
+     "id": "appetizers-meat-sambousek-4-pcs",
+     "ar": "سمبوسك لحمة - 4قطع",
+     "en": "Meat sambousek (4 pcs)",
+     "price": 9000
+    },
+    {
+     "id": "appetizers-roqaq-with-minced-meat",
+     "ar": "طبق رقاق باللحمه",
+     "en": "Roqaq with minced meat",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "salads",
+   "ar": "السلطات",
+   "en": "Salads",
+   "items": [
+    {
+     "id": "salads-salad",
+     "ar": "سلطة",
+     "en": "Salad",
+     "price": 2000
+    },
+    {
+     "id": "salads-pickles",
+     "ar": "مخلل",
+     "en": "Pickles",
+     "price": 2000
+    },
+    {
+     "id": "salads-moutabal",
+     "ar": "متبل",
+     "en": "Moutabal",
+     "price": 2500
+    },
+    {
+     "id": "salads-daqqus-tomato-chili-dip",
+     "ar": "دقوس",
+     "en": "Daqqus (tomato chili dip)",
+     "price": 2000
+    }
+   ]
+  },
+  {
+   "id": "sides",
+   "ar": "اطباق جانبية",
+   "en": "Side Dishes",
+   "items": [
+    {
+     "id": "sides-white-rice",
+     "ar": "ارز ابيض",
+     "en": "White rice",
+     "price": 3500
+    },
+    {
+     "id": "sides-rice-with-vermicelli",
+     "ar": "ارز بالشعرية",
+     "en": "Rice with vermicelli",
+     "price": 3500
+    },
+    {
+     "id": "sides-al-mostafa-basmati-rice",
+     "ar": "ارز بسمتي المصطفي",
+     "en": "Al Mostafa basmati rice",
+     "price": 5000
+    },
+    {
+     "id": "sides-basmati-rice-with-nuts",
+     "ar": "ارز بسمتي بالمكسرات",
+     "en": "Basmati rice with nuts",
+     "price": 6000
+    },
+    {
+     "id": "sides-spaghetti-with-tomato-sauce",
+     "ar": "اسباجتي بالصلصة",
+     "en": "Spaghetti with tomato sauce",
+     "price": 6000
+    },
+    {
+     "id": "sides-plain-fatta",
+     "ar": "فتة ساده",
+     "en": "Plain fatta",
+     "price": 6000
+    },
+    {
+     "id": "sides-basmati-rice-with-khalta",
+     "ar": "ارز بسمتي بالخلطة",
+     "en": "Basmati rice with khalta",
+     "price": 7500
+    },
+    {
+     "id": "sides-spaghetti-with-minced-meat",
+     "ar": "مكرونة اسباجتي باللحمة المفرومة",
+     "en": "Spaghetti with minced meat",
+     "price": 10000
+    }
+   ]
+  },
+  {
+   "id": "meals-saver",
+   "ar": "وجبات التوفير",
+   "en": "Saver Meals",
+   "items": [
+    {
+     "id": "meals-saver-saver-meal-6",
+     "ar": "وجبة التوفير 6 (+)",
+     "en": "Saver Meal 6 (+)",
+     "desc_ar": "ربع فرخه ورك + ارز+خضار + سلطه + رغيف عيش",
+     "desc_en": "Quarter chicken (leg) + rice + vegetables + salad + a loaf of bread",
+     "price": 14000
+    },
+    {
+     "id": "meals-saver-saver-meal-no-1",
+     "ar": "وجبة التوفير رقم 1",
+     "en": "Saver Meal No. 1",
+     "desc_ar": "ربع فرخه صدر+ارز+خضار+سلطه+رغيف عيش",
+     "desc_en": "Quarter chicken (breast) + rice + vegetables + salad + a loaf of bread",
+     "price": 14500
+    },
+    {
+     "id": "meals-saver-saver-meal-no-3",
+     "ar": "وجبة التوفير رقم 3",
+     "en": "Saver Meal No. 3",
+     "desc_ar": "3قطع شيش+2صوباع كفته+ارز+خضار+سلطه +رغيف عيش",
+     "desc_en": "3 pcs shish + 2 kofta fingers + rice + vegetables + salad + a loaf of bread",
+     "price": 17500
+    },
+    {
+     "id": "meals-saver-saver-meal-no-2",
+     "ar": "وجبة التوفير رقم 2",
+     "en": "Saver Meal No. 2",
+     "desc_ar": "4صوابع كفته ربع ك+ارز+خضار+سلطه+رغيف عيش",
+     "desc_en": "4 kofta fingers (1/4 kg) + rice + vegetables + salad + a loaf of bread",
+     "price": 18000
+    },
+    {
+     "id": "meals-saver-saver-meal-no-4",
+     "ar": "وجبة التوفير رقم 4",
+     "en": "Saver Meal No. 4",
+     "desc_ar": "ربع فرخه+2صوابع كفته+ارز+خضار+سلطه+رغيف عيش",
+     "desc_en": "Quarter chicken + 2 kofta fingers + rice + vegetables + salad + a loaf of bread",
+     "price": 19000
+    },
+    {
+     "id": "meals-saver-saver-meal-no-5",
+     "ar": "وجبة التوفير رقم 5",
+     "en": "Saver Meal No. 5",
+     "desc_ar": "نصف دجاج مشوي + ارز + خضار + سلطة + رغيف عيش",
+     "desc_en": "Half grilled chicken + rice + vegetables + salad + a loaf of bread",
+     "price": 21000
+    },
+    {
+     "id": "meals-saver-saver-meal-7-quarter-chicken-with-hawaws",
+     "ar": "وجبة التوفير 7 ربع فرخة مع حواوشي وملوخية",
+     "en": "Saver Meal 7: quarter chicken with hawawshi and molokhia",
+     "desc_ar": "ربع فرخة مشوية مع رغيف حواوشي وملوخية وارز و سلطة ورغيف عيش",
+     "desc_en": "Quarter grilled chicken with a hawawshi loaf, molokhia, rice, salad and a loaf of bread",
+     "price": 23000
+    }
+   ]
+  },
+  {
+   "id": "meals-economy",
+   "ar": "وجبات اقتصادية",
+   "en": "Economy Meals",
+   "items": [
+    {
+     "id": "meals-economy-quarter-chicken-leg-rice-salads-and-brea",
+     "ar": "ربع فرخه ورك +ارز+سلطات وعيش",
+     "en": "Quarter chicken (leg) + rice + salads & bread",
+     "price": 13500
+    },
+    {
+     "id": "meals-economy-quarter-chicken-breast-rice-salad-bread",
+     "ar": "ربع فرخه صدر - ارز - سلطه - عيش",
+     "en": "Quarter chicken (breast) – rice – salad – bread",
+     "price": 14000
+    },
+    {
+     "id": "meals-economy-quarter-kilo-kofta-rice-salad-bread",
+     "ar": "ربع كفته - ارز - سلطه - عيش",
+     "en": "Quarter kilo kofta – rice – salad – bread",
+     "price": 17500
+    },
+    {
+     "id": "meals-economy-1-8-kofta-and-1-8-shish-tawook-meal",
+     "ar": "وجبة 1/8كفتة و1/8 شيش طاووق",
+     "en": "1/8 kofta & 1/8 shish tawook meal",
+     "desc_ar": "تقدم مع ارز وسلطات وعيش",
+     "desc_en": "Served with rice, salads and bread",
+     "price": 17000
+    },
+    {
+     "id": "meals-economy-1-8-kofta-and-1-8-grilled-chicken-breast",
+     "ar": "وجبة 1/8 كفتة و1/8 صدور مشوي",
+     "en": "1/8 kofta & 1/8 grilled chicken breast meal",
+     "desc_ar": "تقدم مع ارز وسلطات وعيش",
+     "desc_en": "Served with rice, salads and bread",
+     "price": 17000
+    },
+    {
+     "id": "meals-economy-quarter-chicken-2-kofta-rice-salad-bread",
+     "ar": "ربع فرخه - 2 كفته - ارز - سلطه - عيش",
+     "en": "Quarter chicken – 2 kofta – rice – salad – bread",
+     "price": 18500
+    },
+    {
+     "id": "meals-economy-quarter-grilled-chicken-breast-rice-sala",
+     "ar": "ربع صدورمشويه+ارز+سلطات وعيش",
+     "en": "Quarter grilled chicken breast + rice + salads & bread",
+     "price": 17500
+    },
+    {
+     "id": "meals-economy-quarter-kilo-shish-tawook-meal-rice",
+     "ar": "وجبه ربع شيش طاووق+ارز",
+     "en": "Quarter kilo shish tawook meal + rice",
+     "price": 17500
+    },
+    {
+     "id": "meals-economy-half-chicken-rice-salad-bread",
+     "ar": "نص فرخه - ارز - سلطه - عيش",
+     "en": "Half chicken – rice – salad – bread",
+     "price": 20500
+    },
+    {
+     "id": "meals-economy-quarter-duck-meal-basmati-rice",
+     "ar": "وجبة ربع بطة - ارز بسمتي",
+     "en": "Quarter duck meal – basmati rice",
+     "desc_ar": "محمرة بالسمن البلدي من اختيارك مع الارز البسمتي او الورق العنب او المحاشي المشكلة او الرقاق مع سلطة بلدي ورغيف عيش",
+     "desc_en": "Fried in baladi ghee, with your choice of basmati rice, vine leaves, mixed mahshi or roqaq, plus country salad and a loaf of bread",
+     "price": 24000
+    },
+    {
+     "id": "meals-economy-quarter-duck-meal-mixed-mahshi",
+     "ar": "وجبة ربع بطة - محاشي مشكلة",
+     "en": "Quarter duck meal – mixed mahshi",
+     "desc_ar": "محمرة بالسمن البلدي من اختيارك مع الارز البسمتي او الورق العنب او المحاشي المشكلة او الرقاق مع سلطة بلدي ورغيف عيش",
+     "desc_en": "Fried in baladi ghee, with your choice of basmati rice, vine leaves, mixed mahshi or roqaq, plus country salad and a loaf of bread",
+     "price": 24000
+    },
+    {
+     "id": "meals-economy-quarter-duck-meal-vine-leaves",
+     "ar": "وجبة ربع بطة - ورق عنب",
+     "en": "Quarter duck meal – vine leaves",
+     "desc_ar": "محمرة بالسمن البلدي من اختيارك مع الارز البسمتي او الورق العنب او المحاشي المشكلة او الرقاق مع سلطة بلدي ورغيف عيش",
+     "desc_en": "Fried in baladi ghee, with your choice of basmati rice, vine leaves, mixed mahshi or roqaq, plus country salad and a loaf of bread",
+     "price": 24000
+    },
+    {
+     "id": "meals-economy-quarter-duck-meal-roqaq-with-meat",
+     "ar": "وجبة ربع بطة - رقاق باللحمة",
+     "en": "Quarter duck meal – roqaq with meat",
+     "desc_ar": "محمرة بالسمن البلدي من اختيارك مع الارز البسمتي او الورق العنب او المحاشي المشكلة او الرقاق مع سلطة بلدي ورغيف عيش",
+     "desc_en": "Fried in baladi ghee, with your choice of basmati rice, vine leaves, mixed mahshi or roqaq, plus country salad and a loaf of bread",
+     "price": 27000
+    },
+    {
+     "id": "meals-economy-1-3-kilo-shish-tawook-rice-fries-salad-b",
+     "ar": "1/3 شيش طاووق - ارز - بطاطس - سلطه - عيش",
+     "en": "1/3 kilo shish tawook – rice – fries – salad – bread",
+     "price": 25000
+    },
+    {
+     "id": "meals-economy-quarter-kilo-mixed-grill-rice-salad-and",
+     "ar": "ربع مشكل +ارز+سلطه وعيش",
+     "en": "Quarter kilo mixed grill + rice + salad & bread",
+     "price": 30000
+    },
+    {
+     "id": "meals-economy-quarter-kofta-quarter-chicken-meal-rice",
+     "ar": "وجبه ربع كفته+ربع فرخه+ارز سلطه وعيش",
+     "en": "Quarter kofta + quarter chicken meal + rice, salad & bread",
+     "price": 30000
+    },
+    {
+     "id": "meals-economy-one-pigeon-3-pcs-shish-tawook-rice-fries",
+     "ar": "فرد حمام - 3 قطع شيش طاووق -ارز- بطاطس - سلطة - عيش",
+     "en": "One pigeon – 3 pcs shish tawook – rice – fries – salad – bread",
+     "price": 32000
+    },
+    {
+     "id": "meals-economy-al-mostafa-meal",
+     "ar": "وجبة المصطفي",
+     "en": "Al Mostafa meal",
+     "desc_ar": "عدد 2 كفتة - 3 شيش - 3 كباب - بطاطس",
+     "desc_en": "2 kofta – 3 shish – 3 kebab – fries",
+     "price": 36000
+    },
+    {
+     "id": "meals-economy-quarter-kilo-kebab-2-kofta-rice-salad-br",
+     "ar": "ربع كباب - 2 كفتة - ارز - سلطة - عيش",
+     "en": "Quarter kilo kebab – 2 kofta – rice – salad – bread",
+     "price": 40000
+    },
+    {
+     "id": "meals-economy-half-duck-with-vermicelli-rice-molokhia",
+     "ar": "نص بطة مع ارز بالشعريه +ملوخيه",
+     "en": "Half duck with vermicelli rice + molokhia",
+     "price": 40500
+    }
+   ]
+  },
+  {
+   "id": "meals-ramadan",
+   "ar": "وجبات رمضان الصاله",
+   "en": "Ramadan Meals (Dine-in)",
+   "items": [
+    {
+     "id": "meals-ramadan-pasha-meal-3",
+     "ar": "وجبة الباشا 3",
+     "en": "Pasha Meal 3",
+     "desc_ar": "3قطع شيش طاووق+2صوباع كفتة+2قطعة سمبوسك جبنة+ارز+بطاطس",
+     "desc_en": "3 pcs shish tawook + 2 kofta fingers + 2 cheese sambousek + rice + fries",
+     "price": 20000
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-1",
+     "ar": "وجبة الباشا 1",
+     "en": "Pasha Meal 1",
+     "desc_ar": "6قطع شيش طاووق +2صوباع كفتة +2قطعة سمبوسك جبنة +ارز +بطاطس",
+     "desc_en": "6 pcs shish tawook + 2 kofta fingers + 2 cheese sambousek + rice + fries",
+     "price": 25000
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-quarter-kilo-kofta",
+     "ar": "وجبة الباشا ربع كفتة",
+     "en": "Pasha Meal – quarter kilo kofta",
+     "desc_ar": "ربع كفتة مع ارز وبطاطس محمرة و٢قطعة سمبوسك وسلطات وعيش",
+     "desc_en": "Quarter kilo kofta with rice, fries, 2 sambousek, salads and bread",
+     "price": 25000
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-7",
+     "ar": "وجبة الباشا 7",
+     "en": "Pasha Meal 7",
+     "desc_ar": "نصف فرخة مشوية + طبق ارز + بطاطس",
+     "desc_en": "Half grilled chicken + rice plate + fries",
+     "price": 26500
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-8",
+     "ar": "وجبة الباشا 8",
+     "en": "Pasha Meal 8",
+     "desc_ar": "ربع فرخة مشوية+2صوباع كفته+2قطعه سمبوسه جبنة +طبق ارز+بطاطس",
+     "desc_en": "Quarter grilled chicken + 2 kofta fingers + 2 cheese sambousek + rice plate + fries",
+     "price": 27500
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-5",
+     "ar": "وجبة الباشا 5",
+     "en": "Pasha Meal 5",
+     "desc_ar": "ربع صدور مشوي + 2 صوباع كفتة + 2قطعة سمبوسك جبنة + ارز + بطاطس",
+     "desc_en": "Quarter grilled chicken breast + 2 kofta fingers + 2 cheese sambousek + rice + fries",
+     "price": 33000
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-2",
+     "ar": "وجبة الباشا 2",
+     "en": "Pasha Meal 2",
+     "desc_ar": "3قطع كباب+3قطع شيش طاووق+2صوباع كفتة+2قطعة سمبوسك جبنة+ارز+بطاطس",
+     "desc_en": "3 pcs kebab + 3 pcs shish tawook + 2 kofta fingers + 2 cheese sambousek + rice + fries",
+     "price": 35000
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-4",
+     "ar": "وجبة الباشا 4",
+     "en": "Pasha Meal 4",
+     "desc_ar": "فرد حمام محشي+3قطع شيش طاووق+2قطعه سمبوسه جبنة +طبق ارز+بطاطس",
+     "desc_en": "One stuffed pigeon + 3 pcs shish tawook + 2 cheese sambousek + rice plate + fries",
+     "price": 35000
+    },
+    {
+     "id": "meals-ramadan-pasha-meal-6",
+     "ar": "وجبة الباشا 6",
+     "en": "Pasha Meal 6",
+     "desc_ar": "3قطع اسكالوب +طبق ارز+بطاطس",
+     "desc_en": "3 pcs escalope + rice plate + fries",
+     "price": 35000
+    }
+   ]
+  },
+  {
+   "id": "meals-kids",
+   "ar": "وجبات اطفال",
+   "en": "Kids' Meals",
+   "items": [
+    {
+     "id": "meals-kids-2-pcs-chicken-pan-with-pasta-in-tomato-s",
+     "ar": "عدد 2 قطعة بانية ومكرونة صلصة وبطاطس",
+     "en": "2 pcs chicken pané with pasta in tomato sauce and fries",
+     "price": 13000
+    },
+    {
+     "id": "meals-kids-2-pcs-kofta-rice-molokhia",
+     "ar": "عدد 2 قطعة كفتة + ارز + ملوخية",
+     "en": "2 pcs kofta + rice + molokhia",
+     "price": 13000
+    },
+    {
+     "id": "meals-kids-4-pcs-dawood-basha-meatballs-rice-fries",
+     "ar": "عدد 4 قطعة داوود باشا + ارز + بطاطس",
+     "en": "4 pcs Dawood Basha (meatballs) + rice + fries",
+     "price": 13000
+    }
+   ]
+  },
+  {
+   "id": "grills",
+   "ar": "المشويات",
+   "en": "Grills",
+   "note_ar": "ك = كيلو، وللفراخ والحمام = الواحدة الكاملة",
+   "note_en": "K = kilo; for chicken and pigeon, the whole bird",
+   "sizes": [
+    {
+     "id": "q",
+     "ar": "ربع",
+     "en": "1/4"
+    },
+    {
+     "id": "t",
+     "ar": "تلت (٣٧٥ جم)",
+     "en": "1/3 (375 g)"
+    },
+    {
+     "id": "h",
+     "ar": "نص",
+     "en": "1/2"
+    },
+    {
+     "id": "k",
+     "ar": "كيلو",
+     "en": "Kilo"
+    }
+   ],
+   "items": [
+    {
+     "id": "grills-grilled-chicken",
+     "ar": "فرخه مشويه",
+     "en": "Grilled chicken",
+     "prices": {
+      "q": 11000,
+      "h": 19500,
+      "k": 38000
+     }
+    },
+    {
+     "id": "grills-chicken-pan-breaded",
+     "ar": "بانيه",
+     "en": "Chicken pané (breaded)",
+     "prices": {
+      "q": 15000,
+      "t": 22000,
+      "h": 30000,
+      "k": 60000
+     }
+    },
+    {
+     "id": "grills-grilled-chicken-breast",
+     "ar": "صدور مشوية",
+     "en": "Grilled chicken breast",
+     "prices": {
+      "q": 16000,
+      "t": 22000,
+      "h": 30000,
+      "k": 60000
+     }
+    },
+    {
+     "id": "grills-shish-tawook",
+     "ar": "شيش طاووق",
+     "en": "Shish tawook",
+     "prices": {
+      "q": 16000,
+      "t": 22000,
+      "h": 30000,
+      "k": 60000
+     }
+    },
+    {
+     "id": "grills-veal-kofta",
+     "ar": "كفتة كندوز",
+     "en": "Veal kofta",
+     "prices": {
+      "q": 17000,
+      "t": 27500,
+      "h": 34000,
+      "k": 65000
+     }
+    },
+    {
+     "id": "grills-grilled-pigeon-whole",
+     "ar": "فرد حمام مشوية",
+     "en": "Grilled pigeon (whole)",
+     "prices": {
+      "k": 18500
+     },
+     "featured": true
+    },
+    {
+     "id": "grills-lamb-sausage",
+     "ar": "سجق ضاني",
+     "en": "Lamb sausage",
+     "prices": {
+      "q": 22000,
+      "t": 30000,
+      "h": 40000,
+      "k": 80000
+     }
+    },
+    {
+     "id": "grills-lamb-kofta",
+     "ar": "كفتة ضاني",
+     "en": "Lamb kofta",
+     "prices": {
+      "q": 25500,
+      "t": 32000,
+      "h": 40000,
+      "k": 80000
+     }
+    },
+    {
+     "id": "grills-lamb-tarb-kofta-in-caul-fat",
+     "ar": "طرب ضاني",
+     "en": "Lamb tarb (kofta in caul fat)",
+     "prices": {
+      "q": 25000,
+      "t": 30000,
+      "h": 45000,
+      "k": 90000
+     }
+    },
+    {
+     "id": "grills-nifa-grilled-lamb-pieces",
+     "ar": "نيفة",
+     "en": "Nifa (grilled lamb pieces)",
+     "prices": {
+      "q": 26000,
+      "t": 37500,
+      "h": 50000,
+      "k": 100000
+     }
+    },
+    {
+     "id": "grills-lamb-liver",
+     "ar": "كبده ضاني",
+     "en": "Lamb liver",
+     "prices": {
+      "q": 26000,
+      "t": 37500,
+      "h": 50000,
+      "k": 100000
+     }
+    },
+    {
+     "id": "grills-mixed-kebab-and-kofta",
+     "ar": "مشكل كباب وكفتة",
+     "en": "Mixed kebab & kofta",
+     "prices": {
+      "q": 29000,
+      "t": 43000,
+      "h": 57000,
+      "k": 114000
+     }
+    },
+    {
+     "id": "grills-kidneys-lamb-fries-and-heart",
+     "ar": "كالوي و مخاصي و قلب",
+     "en": "Kidneys, lamb fries & heart",
+     "prices": {
+      "q": 30000,
+      "t": 41000,
+      "h": 55000,
+      "k": 110000
+     }
+    },
+    {
+     "id": "grills-lamb-kebab",
+     "ar": "كباب ضاني",
+     "en": "Lamb kebab",
+     "prices": {
+      "q": 35000,
+      "t": 50000,
+      "h": 65000,
+      "k": 130000
+     }
+    },
+    {
+     "id": "grills-grilled-lamb-fillet",
+     "ar": "فلتو ضاني مشاوي",
+     "en": "Grilled lamb fillet",
+     "prices": {
+      "q": 35000,
+      "t": 50000,
+      "h": 65000,
+      "k": 130000
+     }
+    },
+    {
+     "id": "grills-lamb-chops",
+     "ar": "ريش ضاني",
+     "en": "Lamb chops",
+     "prices": {
+      "q": 37000,
+      "t": 53000,
+      "h": 70000,
+      "k": 140000
+     }
+    }
+   ]
+  },
+  {
+   "id": "grill-plates",
+   "ar": "جريل",
+   "en": "Grill",
+   "items": [
+    {
+     "id": "grill-plates-baladi-liver-in-paper",
+     "ar": "ورقة كبدة بلدي",
+     "en": "Baladi liver in paper",
+     "desc_ar": "ورقة كبدة بلدي + ارز وسلطات",
+     "desc_en": "Baladi liver in paper + rice and salads",
+     "price": 25000
+    },
+    {
+     "id": "grill-plates-baladi-meat-in-paper",
+     "ar": "ورقة لحمة بلدي",
+     "en": "Baladi meat in paper",
+     "desc_ar": "ورقة لحمة بلدي + ارز وسلطات",
+     "desc_en": "Baladi meat in paper + rice and salads",
+     "price": 25000
+    },
+    {
+     "id": "grill-plates-baladi-sausage-in-paper",
+     "ar": "ورقة سجق بلدي",
+     "en": "Baladi sausage in paper",
+     "desc_ar": "ورقة سجق بلدي + ارز وسلطات",
+     "desc_en": "Baladi sausage in paper + rice and salads",
+     "price": 25000
+    }
+   ]
+  },
+  {
+   "id": "butcher",
+   "ar": "منيو المصنعات",
+   "en": "Ready-to-Cook (Butcher)",
+   "note_ar": "ك = كيلو، وللفراخ والحمام = الواحدة الكاملة",
+   "note_en": "K = kilo; for chicken and pigeon, the whole bird",
+   "sizes": [
+    {
+     "id": "q",
+     "ar": "ربع",
+     "en": "1/4"
+    },
+    {
+     "id": "t",
+     "ar": "تلت (٣٧٥ جم)",
+     "en": "1/3 (375 g)"
+    },
+    {
+     "id": "h",
+     "ar": "نص",
+     "en": "1/2"
+    },
+    {
+     "id": "k",
+     "ar": "كيلو",
+     "en": "Kilo"
+    }
+   ],
+   "items": [
+    {
+     "id": "butcher-ready-marinated-chicken",
+     "ar": "فرخة متبلة جاهزة",
+     "en": "Ready marinated chicken",
+     "prices": {
+      "h": 15000,
+      "k": 30000
+     }
+    },
+    {
+     "id": "butcher-ready-marinated-shish-tawook",
+     "ar": "شيش طاووق متبل جاهز",
+     "en": "Ready marinated shish tawook",
+     "prices": {
+      "h": 15000,
+      "k": 30000
+     }
+    },
+    {
+     "id": "butcher-ready-marinated-chicken-breasts",
+     "ar": "صدور دجاج متبلة جاهزة",
+     "en": "Ready marinated chicken breasts",
+     "prices": {
+      "h": 15000,
+      "k": 30000
+     }
+    },
+    {
+     "id": "butcher-ready-stuffed-pigeon-whole",
+     "ar": "فرد حمام محشي جاهز",
+     "en": "Ready stuffed pigeon (whole)",
+     "prices": {
+      "k": 16000
+     }
+    },
+    {
+     "id": "butcher-veal-kofta-ready-to-grill",
+     "ar": "كفتة كندوز للشوي",
+     "en": "Veal kofta, ready to grill",
+     "prices": {
+      "h": 20000,
+      "k": 40000
+     }
+    },
+    {
+     "id": "butcher-hawawshi-meat-mix",
+     "ar": "عجينة حواوشي لحم",
+     "en": "Hawawshi meat mix",
+     "prices": {
+      "h": 20000,
+      "k": 40000
+     }
+    },
+    {
+     "id": "butcher-sausage-ready-to-grill",
+     "ar": "سجق جاهز للشوي",
+     "en": "Sausage, ready to grill",
+     "prices": {
+      "h": 25000,
+      "k": 50000
+     }
+    },
+    {
+     "id": "butcher-tarb-ready-to-grill",
+     "ar": "طرب جاهز للشوي",
+     "en": "Tarb, ready to grill",
+     "prices": {
+      "h": 25000,
+      "k": 50000
+     }
+    },
+    {
+     "id": "butcher-lamb-kofta-ready-to-grill",
+     "ar": "كفتة ضاني للشوي",
+     "en": "Lamb kofta, ready to grill",
+     "prices": {
+      "h": 25000,
+      "k": 50000
+     }
+    },
+    {
+     "id": "butcher-marinated-lamb-chops-ready-to-grill",
+     "ar": "ريش ضاني متبل للشوي",
+     "en": "Marinated lamb chops, ready to grill",
+     "prices": {
+      "h": 40000,
+      "k": 80000
+     }
+    },
+    {
+     "id": "butcher-marinated-lamb-kebab-ready-to-grill",
+     "ar": "كباب ضاني متبل للشوي",
+     "en": "Marinated lamb kebab, ready to grill",
+     "prices": {
+      "h": 40000,
+      "k": 80000
+     }
+    }
+   ]
+  },
+  {
+   "id": "tagines",
+   "ar": "الطواجن",
+   "en": "Tagines",
+   "items": [
+    {
+     "id": "tagines-molokhia-plain",
+     "ar": "ملوخية سادة",
+     "en": "Molokhia (plain)",
+     "price": 5000,
+     "featured": true
+    },
+    {
+     "id": "tagines-plain-vegetables",
+     "ar": "خضار سادة",
+     "en": "Plain vegetables",
+     "price": 7000
+    },
+    {
+     "id": "tagines-okra-plain",
+     "ar": "بامية سادة",
+     "en": "Okra (plain)",
+     "price": 6000
+    },
+    {
+     "id": "tagines-peas-plain",
+     "ar": "بسلة سادة",
+     "en": "Peas (plain)",
+     "price": 6000
+    },
+    {
+     "id": "tagines-potatoes-plain",
+     "ar": "بطاطس سادة",
+     "en": "Potatoes (plain)",
+     "price": 6000
+    },
+    {
+     "id": "tagines-plain-baked-rice-roz-moammar-tagine",
+     "ar": "طاجن ارز معمر ساده",
+     "en": "Plain baked rice (roz moammar) tagine",
+     "price": 8000
+    },
+    {
+     "id": "tagines-pasta-tagine-with-liver",
+     "ar": "طاجن مكرونة بالكبدة",
+     "en": "Pasta tagine with liver",
+     "price": 9000
+    },
+    {
+     "id": "tagines-pasta-tagine-with-sausage",
+     "ar": "طاجن مكرونة بالسجق",
+     "en": "Pasta tagine with sausage",
+     "price": 10000
+    },
+    {
+     "id": "tagines-pasta-b-chamel",
+     "ar": "مكرونة بشاميل",
+     "en": "Pasta béchamel",
+     "price": 12500
+    },
+    {
+     "id": "tagines-negresco-chicken-pasta-b-chamel",
+     "ar": "نجرسكو",
+     "en": "Negresco (chicken pasta béchamel)",
+     "price": 12500
+    },
+    {
+     "id": "tagines-zucchini-b-chamel",
+     "ar": "كوسة بشاميل",
+     "en": "Zucchini béchamel",
+     "price": 15000
+    },
+    {
+     "id": "tagines-moussaka-with-minced-meat-salad-and-brea",
+     "ar": "مسقعة باللحمة المفرومة +سلطة+عيش",
+     "en": "Moussaka with minced meat, salad & bread",
+     "price": 15000
+    },
+    {
+     "id": "tagines-shrimp-pasta",
+     "ar": "مكرونة بالجمبري",
+     "en": "Shrimp pasta",
+     "price": 15000
+    },
+    {
+     "id": "tagines-baked-rice-roz-moammar-with-local-beef",
+     "ar": "ارز معمر باللحمه البلدي",
+     "en": "Baked rice (roz moammar) with local beef",
+     "price": 25000
+    },
+    {
+     "id": "tagines-okra-tagine-with-meat-rice-and-salad",
+     "ar": "طاجن بامية باللحمة + ارز + سلطة",
+     "en": "Okra tagine with meat, rice & salad",
+     "price": 25000
+    },
+    {
+     "id": "tagines-meat-and-onion-tagine-rice-and-salad",
+     "ar": "طاجن لحمة بالبصل + ارز + سلطة",
+     "en": "Meat & onion tagine, rice & salad",
+     "price": 25000
+    },
+    {
+     "id": "tagines-peas-tagine-with-meat-rice-and-salad",
+     "ar": "طاجن بسلة باللحمة + ارز + سلطة",
+     "en": "Peas tagine with meat, rice & salad",
+     "price": 25000
+    },
+    {
+     "id": "tagines-meat-and-potato-tagine-rice-and-salad",
+     "ar": "طاجن لحمة بالبطاطس + ارز + سلطة",
+     "en": "Meat & potato tagine, rice & salad",
+     "price": 25000
+    },
+    {
+     "id": "tagines-torli-mixed-veg-tagine-with-meat-rice-an",
+     "ar": "طاجن تورلي باللحمة + ارز + سلطة",
+     "en": "Torli (mixed veg) tagine with meat, rice & salad",
+     "price": 25000
+    },
+    {
+     "id": "tagines-fatta-tagine-with-local-beef",
+     "ar": "طاجن فته باللحمه البلدي",
+     "en": "Fatta tagine with local beef",
+     "price": 25000
+    },
+    {
+     "id": "tagines-cabbage-with-meat",
+     "ar": "كرنب باللحمه",
+     "en": "Cabbage with meat",
+     "price": 25000
+    },
+    {
+     "id": "tagines-molokhia-tagine-with-local-beef",
+     "ar": "طاجن ملوخيه باللحم البلدي",
+     "en": "Molokhia tagine with local beef",
+     "price": 25000
+    },
+    {
+     "id": "tagines-al-mostafa-viagra-tagine",
+     "ar": "طاجن فياجرا المصطفي",
+     "en": "Al Mostafa \"Viagra\" tagine",
+     "price": 27500
+    },
+    {
+     "id": "tagines-stuffed-vine-leaves-with-local-beef",
+     "ar": "ورق عنب باللحمه البلدي",
+     "en": "Stuffed vine leaves with local beef",
+     "price": 30000
+    },
+    {
+     "id": "tagines-vine-leaves-tagine-with-trotters-and-sal",
+     "ar": "طاجن ورق عنب بالكوارع + سلطة",
+     "en": "Vine leaves tagine with trotters & salad",
+     "price": 32000
+    },
+    {
+     "id": "tagines-oxtail-tagine-with-rice-and-salad",
+     "ar": "طاجن عكاوي + ارز وسلطة",
+     "en": "Oxtail tagine with rice & salad",
+     "price": 34000
+    },
+    {
+     "id": "tagines-stuffed-vine-leaves-with-oxtail",
+     "ar": "ورق عنب بالعكاوي",
+     "en": "Stuffed vine leaves with oxtail",
+     "price": 34000
+    }
+   ]
+  },
+  {
+   "id": "mains",
+   "ar": "اطباق رئيسية",
+   "en": "Main dishes",
+   "items": [
+    {
+     "id": "mains-dawood-basha-meatballs-in-tomato-sauce",
+     "ar": "داوود باشا",
+     "en": "Dawood Basha (meatballs in tomato sauce)",
+     "desc_ar": "داوود باشا + ارز + سلطة + عيش",
+     "desc_en": "Dawood Basha, rice, salad & bread",
+     "price": 15000
+    },
+    {
+     "id": "mains-stuffed-pigeon-and-potatoes",
+     "ar": "حمام محشي + بطاطس",
+     "en": "Stuffed pigeon & potatoes",
+     "desc_ar": "حمام محشي + ارز+ سلطة + عيش",
+     "desc_en": "Stuffed pigeon, rice, salad & bread",
+     "price": 22000
+    },
+    {
+     "id": "mains-chicken-piccata",
+     "ar": "بيكتا فراخ",
+     "en": "Chicken piccata",
+     "desc_ar": "فراخ مع صوص البيكتا فراخ الخاص تقدم مع الارز الابيض والخضار السوتيه الصحي",
+     "desc_en": "Chicken in our special piccata sauce, served with white rice & healthy sautéed vegetables",
+     "price": 27000
+    },
+    {
+     "id": "mains-boneless-trotters-fatta",
+     "ar": "فتة كوارع مخلية",
+     "en": "Boneless trotters fatta",
+     "desc_ar": "فتة كوارع مخلية + ارز + سلطة + عيش",
+     "desc_en": "Boneless trotters fatta, rice, salad & bread",
+     "price": 28000
+    },
+    {
+     "id": "mains-mushroom-piccata",
+     "ar": "بيكاتا مشروم",
+     "en": "Mushroom piccata",
+     "desc_ar": "بيكاتا مشروم + ارز + سلطة + عيش",
+     "desc_en": "Mushroom piccata, rice, salad & bread",
+     "price": 30000
+    },
+    {
+     "id": "mains-breaded-escalope",
+     "ar": "اسكالوب بانية",
+     "en": "Breaded escalope",
+     "desc_ar": "اسكالوب بانية + ارز + سلطة + عيش",
+     "desc_en": "Breaded escalope, rice, salad & bread",
+     "price": 30000
+    },
+    {
+     "id": "mains-beef-steak",
+     "ar": "استيك لحمة",
+     "en": "Beef steak",
+     "desc_ar": "استيك لحمة + ارز + سلطة + عيش",
+     "desc_en": "Beef steak, rice, salad & bread",
+     "price": 30000
+    },
+    {
+     "id": "mains-lamb-shank-with-fatta",
+     "ar": "موزة ضاني مع فتة",
+     "en": "Lamb shank with fatta",
+     "desc_ar": "موزة ضاني مع فتة + ارز + سلطة + عيش",
+     "desc_en": "Lamb shank with fatta, rice, salad & bread",
+     "price": 57000
+    }
+   ]
+  },
+  {
+   "id": "sandwiches",
+   "ar": "السندوتشات",
+   "en": "Sandwiches",
+   "items": [
+    {
+     "id": "sandwiches-fries-sandwich",
+     "ar": "سندوتش بطاطس",
+     "en": "Fries sandwich",
+     "price": 5000
+    },
+    {
+     "id": "sandwiches-combo-fries-pepsi",
+     "ar": "كومبو (بطاطس + بيبسي)",
+     "en": "Combo (fries + Pepsi)",
+     "desc_ar": "علبة بطاطس مقلي + كنز بيبس",
+     "desc_en": "Box of fries + can of Pepsi",
+     "price": 6500
+    },
+    {
+     "id": "sandwiches-grilled-kofta",
+     "ar": "كفتة مشوية",
+     "en": "Grilled kofta",
+     "price": 7000
+    },
+    {
+     "id": "sandwiches-shish-tawook",
+     "ar": "شيش طاووق",
+     "en": "Shish tawook",
+     "price": 7000
+    },
+    {
+     "id": "sandwiches-breaded-chicken-pan",
+     "ar": "فراخ بانية",
+     "en": "Breaded chicken (pané)",
+     "price": 7000
+    },
+    {
+     "id": "sandwiches-local-sausage-sogo",
+     "ar": "سجق بلدي",
+     "en": "Local sausage (sogo')",
+     "price": 8500
+    },
+    {
+     "id": "sandwiches-al-mostafa-hawawshi",
+     "ar": "حواوشي المصطفي",
+     "en": "Al Mostafa hawawshi",
+     "price": 8500
+    },
+    {
+     "id": "sandwiches-alexandrian-liver",
+     "ar": "كبده اسكندراني",
+     "en": "Alexandrian liver",
+     "price": 8500
+    },
+    {
+     "id": "sandwiches-breaded-chicken-with-mozzarella",
+     "ar": "فراخ بانيه بالموتزاريلا",
+     "en": "Breaded chicken with mozzarella",
+     "price": 8500
+    },
+    {
+     "id": "sandwiches-lamb-hawawshi",
+     "ar": "حواوشي ضاني",
+     "en": "Lamb hawawshi",
+     "price": 9500
+    },
+    {
+     "id": "sandwiches-tarb-kofta-in-caul-fat",
+     "ar": "طرب",
+     "en": "Tarb (kofta in caul fat)",
+     "price": 9500
+    },
+    {
+     "id": "sandwiches-kebab",
+     "ar": "كباب",
+     "en": "Kebab",
+     "price": 15000
+    }
+   ]
+  },
+  {
+   "id": "sandwiches-french",
+   "ar": "سندوتش عيش فرنساوي واسماش برجر",
+   "en": "French bread sandwiches & smash burgers",
+   "items": [
+    {
+     "id": "sandwiches-french-fries-with-mozzarella",
+     "ar": "بطاطس متزريلا",
+     "en": "Fries with mozzarella",
+     "desc_ar": "بطاطس + متزريلا سيحه",
+     "desc_en": "Fries + melted mozzarella",
+     "price": 9000
+    },
+    {
+     "id": "sandwiches-french-alexandrian-sausage",
+     "ar": "سجق اسكندراني",
+     "en": "Alexandrian sausage",
+     "desc_ar": "سجق+ خضار + زيتون",
+     "desc_en": "Sausage, vegetables & olives",
+     "price": 11500
+    },
+    {
+     "id": "sandwiches-french-fresh-breaded-chicken",
+     "ar": "فراخ بانيه فرش",
+     "en": "Fresh breaded chicken",
+     "desc_ar": "بانيه + خص + كاتشب + مايونيز",
+     "desc_en": "Pané, lettuce, ketchup & mayo",
+     "price": 11500
+    },
+    {
+     "id": "sandwiches-french-bbq-chicken",
+     "ar": "اتشيكن باربيكيو",
+     "en": "BBQ chicken",
+     "desc_ar": "فراخ + باربيكيو + خص",
+     "desc_en": "Chicken, BBQ sauce & lettuce",
+     "price": 11500
+    },
+    {
+     "id": "sandwiches-french-chicken-ranch",
+     "ar": "تشيكن رانش",
+     "en": "Chicken ranch",
+     "desc_ar": "فراخ + صوص رانش + خص",
+     "desc_en": "Chicken, ranch sauce & lettuce",
+     "price": 11500
+    },
+    {
+     "id": "sandwiches-french-shish-tawook-with-ranch-sauce",
+     "ar": "شيش طاووق بصوص الرانش",
+     "en": "Shish tawook with ranch sauce",
+     "desc_ar": "شيش طاووق + رانش + خص",
+     "desc_en": "Shish tawook, ranch & lettuce",
+     "price": 11500
+    },
+    {
+     "id": "sandwiches-french-chicken-on-fire",
+     "ar": "اتشيكن اون فاير",
+     "en": "Chicken On Fire",
+     "desc_ar": "فراخ + صوص اون فاير + خض",
+     "desc_en": "Chicken, On Fire sauce & lettuce",
+     "price": 12000
+    },
+    {
+     "id": "sandwiches-french-mexican-sausage",
+     "ar": "سوسيس مكسيكي",
+     "en": "Mexican sausage",
+     "desc_ar": "سوسيس مكسيكي + هريسة شطه + صوص بيج تستي",
+     "desc_en": "Mexican sausage, hot harissa & Big Tasty sauce",
+     "price": 12500
+    },
+    {
+     "id": "sandwiches-french-breaded-chicken-with-mozzarella",
+     "ar": "فراخ بانيه متزريلا",
+     "en": "Breaded chicken with mozzarella",
+     "desc_ar": "فراخ بانيه فرش + متزريلا سيحه +خص",
+     "desc_en": "Fresh breaded chicken, melted mozzarella & lettuce",
+     "price": 12500
+    },
+    {
+     "id": "sandwiches-french-mighty-zinger-spicy",
+     "ar": "مايتي زنجر اسبايسي",
+     "en": "Mighty Zinger spicy",
+     "desc_ar": "زنجر اسبايسي + سويت تشيلي +خص",
+     "desc_en": "Spicy zinger, sweet chili & lettuce",
+     "price": 12500
+    },
+    {
+     "id": "sandwiches-french-mixed-fried-chicken",
+     "ar": "مكس فرايد اتشكين",
+     "en": "Mixed fried chicken",
+     "desc_ar": "استربس + زنجر + بانيه +كاتشب + مايونيز + خص",
+     "desc_en": "Strips, zinger & pané with ketchup, mayo & lettuce",
+     "price": 12500
+    },
+    {
+     "id": "sandwiches-french-spicy-mexican-fajita",
+     "ar": "فاهيتا مكسيكي اسبايسي",
+     "en": "Spicy Mexican fajita",
+     "desc_ar": "فاهيتا فراخ +هريسه شطه + صوص اون فاير",
+     "desc_en": "Chicken fajita, hot harissa & On Fire sauce",
+     "price": 16500
+    },
+    {
+     "id": "sandwiches-french-original-chicken-fajita",
+     "ar": "فاهيتا فراخ اورجينال",
+     "en": "Original chicken fajita",
+     "desc_ar": "فاهيتا فراخ + فلفل اللوان + صوصبيج تستي",
+     "desc_en": "Chicken fajita, coloured peppers & Big Tasty sauce",
+     "price": 16500
+    },
+    {
+     "id": "sandwiches-french-mixed-fajita-and-strips",
+     "ar": "مكس فاهيتا استربس",
+     "en": "Mixed fajita & strips",
+     "desc_ar": "فاهيتا + استربس + فلفل + زيتون +باربيكو",
+     "desc_en": "Fajita, strips, peppers, olives & BBQ sauce",
+     "price": 17500
+    },
+    {
+     "id": "sandwiches-french-big-tasty-burger",
+     "ar": "برجر بيج تستي",
+     "en": "Big Tasty burger",
+     "desc_ar": "برجر + خص +طماطم +خيار مخلل+حلقات بصل + لحم مدخن",
+     "desc_en": "Burger, lettuce, tomato, pickles, onion rings & smoked beef",
+     "price": 20000
+    },
+    {
+     "id": "sandwiches-french-smoky-on-fire-chicken",
+     "ar": "سموكي اون فاير اتشيكن",
+     "en": "Smoky On Fire chicken",
+     "desc_ar": "استربس+خس +طماطم + خيار مخلل +صوص اسموكي اون فاير",
+     "desc_en": "Strips, lettuce, tomato, pickles & smoky On Fire sauce",
+     "price": 12500
+    },
+    {
+     "id": "sandwiches-french-mighty-zinger-burger",
+     "ar": "برجر مايتي زنجر",
+     "en": "Mighty Zinger burger",
+     "desc_ar": "زنجر حار +خص + خيار مخلل+ طماطم+ سويت تشيلي +مايونيز",
+     "desc_en": "Hot zinger, lettuce, pickles, tomato, sweet chili & mayo",
+     "price": 12500
+    },
+    {
+     "id": "sandwiches-french-chicken-ranch-burger",
+     "ar": "برجر اتشيكن رانش",
+     "en": "Chicken ranch burger",
+     "desc_ar": "استربس+خص +طماطم +خيار مخلل +صوص الرانش +تركي مدخن",
+     "desc_en": "Strips, lettuce, tomato, pickles, ranch sauce & smoked turkey",
+     "price": 13500
+    },
+    {
+     "id": "sandwiches-french-classic-burger",
+     "ar": "برجر كلاسيك",
+     "en": "Classic burger",
+     "desc_ar": "برجر لحم اسماش+ خص+طماطم+مسترده + كاتشب",
+     "desc_en": "Smash beef burger, lettuce, tomato, mustard & ketchup",
+     "price": 17000
+    },
+    {
+     "id": "sandwiches-french-cheeseburger",
+     "ar": "تشيز برجر",
+     "en": "Cheeseburger",
+     "desc_ar": "برجر اسماش + خص + خيار مخلل+ طماطم + مكس تشيز + صوص تكساس",
+     "desc_en": "Smash burger, lettuce, pickles, tomato, mixed cheese & Texas sauce",
+     "price": 18000
+    },
+    {
+     "id": "sandwiches-french-mushroom-cream-burger",
+     "ar": "برجر كريمه مشروم",
+     "en": "Mushroom cream burger",
+     "desc_ar": "برجر اسماش + كريمه مشروم +خص +خيار مخلل+طماطم",
+     "desc_en": "Smash burger, mushroom cream, lettuce, pickles & tomato",
+     "price": 20000
+    },
+    {
+     "id": "sandwiches-french-texas-burger",
+     "ar": "تكساس برجر",
+     "en": "Texas burger",
+     "desc_ar": "برجر اسماش + خص + طماطم + خيار مخلل +لحم مدخن + صوص التكساس",
+     "desc_en": "Smash burger, lettuce, tomato, pickles, smoked beef & Texas sauce",
+     "price": 21000
+    }
+   ]
+  },
+  {
+   "id": "trays",
+   "ar": "الصواني",
+   "en": "Trays",
+   "items": [
+    {
+     "id": "trays-happiness-tray",
+     "ar": "صينية السعادة",
+     "en": "Happiness tray",
+     "desc_ar": "تلت كفتة، تلت كباب، ربع شيش طاووق مع عيش وسلطات",
+     "desc_en": "⅓ kofta, ⅓ kebab, ¼ shish tawook, with bread & salads",
+     "price": 80000,
+     "featured": true
+    },
+    {
+     "id": "trays-mood-tray",
+     "ar": "صينيه المزاج",
+     "en": "Mood tray",
+     "desc_ar": "صينية المزاج نص فرخة + 1/4سجق مشوي + ورق عنب 1/4 كفتة + بطاطس+ارزبسمتي+ورق عنب",
+     "desc_en": "Half chicken, ¼ grilled sausage, vine leaves, ¼ kofta, potatoes, basmati rice & vine leaves",
+     "price": 80000
+    },
+    {
+     "id": "trays-beasts-tray",
+     "ar": "صينيه الوحوش",
+     "en": "Beasts tray",
+     "desc_ar": "نصف فرخه -1/2 كفتة -1 ممبار-1محاشي مشكلة - 3ارز بسمتي",
+     "desc_en": "Half chicken, ½ kofta, 1 mombar, 1 mixed mahshi, 3 basmati rice",
+     "price": 80000
+    },
+    {
+     "id": "trays-sultana-tray-offer-of-the-week",
+     "ar": "صنيه السلطنه. عرض الاسبوع",
+     "en": "Sultana tray – offer of the week",
+     "desc_ar": "صينية السلطنة .. ٤ كفتة + ٤ شيش + ٤ كباب + ٤ طرب + بطاطس + الرز والعيش والسلطات.",
+     "desc_en": "4 kofta, 4 shish, 4 kebab, 4 tarb, potatoes, rice, bread & salads",
+     "price": 105000
+    },
+    {
+     "id": "trays-al-mostafa-tray",
+     "ar": "صنيه المصطفي",
+     "en": "Al Mostafa tray",
+     "desc_ar": "نصف مشكل ضاني - 2حمام محشى -3 ارز بسمتى -2شوربة حمام-1ممبار-1بطاطس",
+     "desc_en": "Half mixed lamb, 2 stuffed pigeons, 3 basmati rice, 2 pigeon soups, 1 mombar, 1 potatoes",
+     "price": 125000
+    },
+    {
+     "id": "trays-pampering-tray",
+     "ar": "صينية الدلع",
+     "en": "Pampering tray",
+     "desc_ar": "1/2نيفة+1/2فراخ+1/2شيش طاووق+ارز+ممبار+ورق عنب",
+     "desc_en": "½ nifa (kid ribs), ½ chicken, ½ shish tawook, rice, mombar & vine leaves",
+     "price": 125000
+    },
+    {
+     "id": "trays-savings-tray",
+     "ar": "صنيه التوفير",
+     "en": "Savings tray",
+     "desc_ar": "فرخه مشوية-نصف كفتة المصطفى-2حمام محشي-3ارز-2شوربة-1بطاطس",
+     "desc_en": "Grilled chicken, half Al Mostafa kofta, 2 stuffed pigeons, 3 rice, 2 soups, 1 potatoes",
+     "price": 127000
+    },
+    {
+     "id": "trays-kings-tray",
+     "ar": "صنيه الملوك",
+     "en": "Kings tray",
+     "desc_ar": "كيلوشيش طاووق + كيلو كفتة - 4ارز بسمتى +2 خضار +1محاشي مشكل+1ممبار+1ورق عنب",
+     "desc_en": "1 kg shish tawook, 1 kg kofta, 4 basmati rice, 2 vegetables, 1 mixed mahshi, 1 mombar, 1 vine leaves",
+     "price": 130000
+    },
+    {
+     "id": "trays-big-eaters-tray",
+     "ar": "صنيه الاكيله",
+     "en": "Big eaters tray",
+     "desc_ar": "نصف نيفة -1/2 طرب - 1/2 فرخة -1/4 كبدة - طاجن ورق عنب بالكوارع - 3 ارز بسمتى - 2 شوربة لسان - 2 خضار",
+     "desc_en": "Half nifa, ½ tarb, ½ chicken, ¼ liver, vine leaves & trotters tagine, 3 basmati rice, 2 orzo soups, 2 vegetables",
+     "price": 200000
+    },
+    {
+     "id": "trays-friends-tray",
+     "ar": "صنيه الصحاب",
+     "en": "Friends tray",
+     "desc_ar": "كيلونيفه + فرخة مشويه + كيلو كفتة + 4ارز +1سمبوسك +1 ورق عنب",
+     "desc_en": "1 kg nifa, grilled chicken, 1 kg kofta, 4 rice, 1 sambousek, 1 vine leaves",
+     "price": 220000
+    }
+   ]
+  },
+  {
+   "id": "trays-ramadan",
+   "ar": "صواني رمضان",
+   "en": "Ramadan trays",
+   "items": [
+    {
+     "id": "trays-ramadan-ramadan-gathering-tray-1",
+     "ar": "صينية لمة رمضان 1",
+     "en": "Ramadan gathering tray 1",
+     "desc_ar": "2فرد حمام محشي+1/2صدور مشوي+ممبار+ارز+سلطات+ عيش",
+     "desc_en": "2 stuffed pigeons, ½ grilled breasts, mombar, rice, salads & bread",
+     "price": 80000
+    },
+    {
+     "id": "trays-ramadan-ramadan-gathering-tray-2",
+     "ar": "صينية لمة رمضان2",
+     "en": "Ramadan gathering tray 2",
+     "desc_ar": "1/2 فراخ مشوي+1/2كفتة+2حواوشي+محاشي مشكلة+ارز+سلطات+عيش",
+     "desc_en": "½ grilled chicken, ½ kofta, 2 hawawshi, mixed mahshi, rice, salads & bread",
+     "price": 80000
+    },
+    {
+     "id": "trays-ramadan-ramadan-gathering-tray-3",
+     "ar": "صينية لمة رمضان 3",
+     "en": "Ramadan gathering tray 3",
+     "desc_ar": "1/4سجق+1/4طرب+1/2شيش طاووق+محشي ورق عنب+ارز+سلطات+عيش",
+     "desc_en": "¼ sausage, ¼ tarb, ½ shish tawook, stuffed vine leaves, rice, salads & bread",
+     "price": 80000
+    },
+    {
+     "id": "trays-ramadan-ramadan-gathering-tray-4",
+     "ar": "صينية لمة رمضان 4",
+     "en": "Ramadan gathering tray 4",
+     "desc_ar": "ورقة كبدة + 1/2دجاج بانية + 1/4 كفتة + محاشي مشكلة + ارز + سلطات + عيش",
+     "desc_en": "Liver parcel, ½ breaded chicken, ¼ kofta, mixed mahshi, rice, salads & bread",
+     "price": 80000
+    }
+   ]
+  },
+  {
+   "id": "service",
+   "ar": "السرفيس",
+   "en": "Serving dishes",
+   "items": [
+    {
+     "id": "service-rice-with-fatta-serving-dish",
+     "ar": "سرفيس ارز بالفتة",
+     "en": "Rice with fatta (serving dish)",
+     "desc_ar": "سرفيس يكفي 5 افراد",
+     "desc_en": "Serves 5",
+     "price": 15000
+    },
+    {
+     "id": "service-roqaq-with-meat-tray",
+     "ar": "صنية رقاق باللحمه",
+     "en": "Roqaq with meat tray",
+     "price": 20000
+    },
+    {
+     "id": "service-rice-with-khalta-serving-dish",
+     "ar": "سرفيس ارز بالخلطة",
+     "en": "Rice with khalta (serving dish)",
+     "desc_ar": "سرفيس يكفي 5 افراد",
+     "desc_en": "Serves 5",
+     "price": 23000
+    },
+    {
+     "id": "service-stuffed-vine-leaves-serving-dish",
+     "ar": "سرفيس ورق عنب",
+     "en": "Stuffed vine leaves (serving dish)",
+     "desc_ar": "يكفي 5 افراد",
+     "desc_en": "Serves 5",
+     "price": 25000
+    },
+    {
+     "id": "service-mixed-mahshi-serving-dish",
+     "ar": "سرفيس محاشي مشكل",
+     "en": "Mixed mahshi (serving dish)",
+     "desc_ar": "يكفي 5 افراد",
+     "desc_en": "Serves 5",
+     "price": 25000
+    },
+    {
+     "id": "service-stuffed-cabbage-serving-dish",
+     "ar": "سيرفيس كرنب",
+     "en": "Stuffed cabbage (serving dish)",
+     "price": 25000
+    },
+    {
+     "id": "service-mombar-serving-dish",
+     "ar": "سرفيس ممبار",
+     "en": "Mombar (serving dish)",
+     "desc_ar": "يكفي 5 افراد",
+     "desc_en": "Serves 5",
+     "price": 30000
+    },
+    {
+     "id": "service-al-mostafa-appetizers-serving-dish",
+     "ar": "سرفيس مقبلات المصطفى",
+     "en": "Al Mostafa appetizers (serving dish)",
+     "desc_ar": "يكفي 5 افراد",
+     "desc_en": "Serves 5",
+     "price": 35000
+    }
+   ]
+  },
+  {
+   "id": "pizza",
+   "ar": "البيتزا",
+   "en": "Pizza",
+   "sizes": [
+    {
+     "id": "m",
+     "ar": "وسط",
+     "en": "Medium"
+    },
+    {
+     "id": "l",
+     "ar": "لارج",
+     "en": "Large"
+    }
+   ],
+   "items": [
+    {
+     "id": "pizza-margherita-pizza",
+     "ar": "بيتزا مارجريتا",
+     "en": "Margherita pizza",
+     "desc_ar": "جبنة موزريال مع صوص البيتزا",
+     "desc_en": "Mozzarella with pizza sauce",
+     "prices": {
+      "m": 12000,
+      "l": 14500
+     }
+    },
+    {
+     "id": "pizza-vegetable-pizza",
+     "ar": "بيتزا خضروات",
+     "en": "Vegetable pizza",
+     "desc_ar": "خضروات، جبنة موزريال، صوص البيتزا",
+     "desc_en": "Vegetables, mozzarella, pizza sauce",
+     "prices": {
+      "m": 12500,
+      "l": 15000
+     }
+    },
+    {
+     "id": "pizza-smoked-turkey-pizza",
+     "ar": "بيتزا سمويك تريك",
+     "en": "Smoked turkey pizza",
+     "desc_ar": "صوص البيتزا + سمويك تريك + مزريال + زيتون",
+     "desc_en": "Pizza sauce, smoked turkey, mozzarella, olives",
+     "prices": {
+      "m": 15000,
+      "l": 18000
+     }
+    },
+    {
+     "id": "pizza-quattro-formaggi-pizza",
+     "ar": "بيتزا كواترو فورماجيو",
+     "en": "Quattro formaggi pizza",
+     "desc_ar": "تشكيلة من الجبنة، الكيري، الجبنة الرومي، الجبنة الموزريال، الجبنة الشيدر، صوص الجبنة الشيدر، الخضروات",
+     "desc_en": "Mixed cheeses: Kiri, rumi, mozzarella, cheddar, cheddar sauce, vegetables",
+     "prices": {
+      "m": 16500,
+      "l": 19500
+     }
+    },
+    {
+     "id": "pizza-lamb-sujuk-pizza",
+     "ar": "بيتزا سجق ضاني",
+     "en": "Lamb sujuk pizza",
+     "desc_ar": "سجق ضاني، خضروات، موزريال",
+     "desc_en": "Lamb sujuk, vegetables, mozzarella",
+     "prices": {
+      "m": 17500,
+      "l": 23500
+     }
+    },
+    {
+     "id": "pizza-sausage-pizza",
+     "ar": "بيتزا سوسيس",
+     "en": "Sausage pizza",
+     "desc_ar": "سوسيس، خضروات، موزريال",
+     "desc_en": "Sausages, vegetables, mozzarella",
+     "prices": {
+      "m": 17500,
+      "l": 23000
+     }
+    },
+    {
+     "id": "pizza-salami-pizza",
+     "ar": "بيتزا سالمي",
+     "en": "Salami pizza",
+     "desc_ar": "قطع سالمي، خضروات، موزريال",
+     "desc_en": "Salami slices, vegetables, mozzarella",
+     "prices": {
+      "m": 17500,
+      "l": 20500
+     }
+    },
+    {
+     "id": "pizza-chicken-pizza",
+     "ar": "بيتزا فراخ",
+     "en": "Chicken pizza",
+     "desc_ar": "مزيج من قطع الدجاج الطري، الخضروات، الموزريال",
+     "desc_en": "Tender chicken pieces, vegetables, mozzarella",
+     "prices": {
+      "m": 17500,
+      "l": 23500
+     }
+    },
+    {
+     "id": "pizza-shish-tawook-pizza",
+     "ar": "بيتزا شيش طاووق",
+     "en": "Shish tawook pizza",
+     "desc_ar": "صوص بيتزا + شيش طاووق + زيتون + موزريال",
+     "desc_en": "Pizza sauce, shish tawook, olives, mozzarella",
+     "prices": {
+      "m": 17500,
+      "l": 21500
+     }
+    },
+    {
+     "id": "pizza-chicken-strips-pizza",
+     "ar": "بيتزا تشيكن استربس",
+     "en": "Chicken strips pizza",
+     "desc_ar": "صوص البيتزا + موزريال + استربس + خضار + زيتون",
+     "desc_en": "Pizza sauce, mozzarella, chicken strips, vegetables, olives",
+     "prices": {
+      "m": 18000,
+      "l": 21000
+     }
+    },
+    {
+     "id": "pizza-sweet-chili-pizza",
+     "ar": "بيتزا سويت تشيلي",
+     "en": "Sweet chili pizza",
+     "desc_ar": "صوص بيتزا + فراخ + خضار + صوص التشيلي الحار",
+     "desc_en": "Pizza sauce, chicken, vegetables, hot chili sauce",
+     "prices": {
+      "m": 18000,
+      "l": 21000
+     }
+    },
+    {
+     "id": "pizza-super-supreme-pizza",
+     "ar": "بيتزا سوبر سوبريم",
+     "en": "Super supreme pizza",
+     "desc_ar": "مزيج من السالمي، سوسيس، مشروم، خضروات، موزريال",
+     "desc_en": "Salami, sausage, mushrooms, vegetables, mozzarella",
+     "prices": {
+      "m": 18500,
+      "l": 23000
+     }
+    },
+    {
+     "id": "pizza-basterma-pizza",
+     "ar": "بيتزا بسطرمه",
+     "en": "Basterma pizza",
+     "desc_ar": "بسطرمه، جبنه موزرال، خضروات",
+     "desc_en": "Basterma (cured beef), mozzarella, vegetables",
+     "prices": {
+      "m": 18500,
+      "l": 22500
+     }
+    },
+    {
+     "id": "pizza-chicken-ranch-pizza",
+     "ar": "بيتزا تشيكن رانش",
+     "en": "Chicken ranch pizza",
+     "desc_ar": "صوص البيتزا + فراخ + مزريال + صوص الرانش",
+     "desc_en": "Pizza sauce, chicken, mozzarella, ranch sauce",
+     "prices": {
+      "m": 18500,
+      "l": 21500
+     }
+    },
+    {
+     "id": "pizza-chicken-bbq-pizza",
+     "ar": "بيتزا اتشكين باربيكيو",
+     "en": "Chicken BBQ pizza",
+     "desc_ar": "صوص البيتزا + فراخ + مزوريال + خضار + صوص الباربيكو",
+     "desc_en": "Pizza sauce, chicken, mozzarella, vegetables, BBQ sauce",
+     "prices": {
+      "m": 18500,
+      "l": 21500
+     }
+    },
+    {
+     "id": "pizza-cheeseburger-pizza",
+     "ar": "بيتزا تشيز برجر",
+     "en": "Cheeseburger pizza",
+     "desc_ar": "صووص البيتزا + برجر + صوص الشيدر + مزريال + خضار",
+     "desc_en": "Pizza sauce, burger, cheddar sauce, mozzarella, vegetables",
+     "prices": {
+      "m": 19500,
+      "l": 22500
+     }
+    },
+    {
+     "id": "pizza-chicken-fajita-pizza",
+     "ar": "بيتزا فاهيتا فراخ",
+     "en": "Chicken fajita pizza",
+     "desc_ar": "صوص البيتزا + فاهيتا فراخ + خضار + صوص التكساس + مزريال",
+     "desc_en": "Pizza sauce, chicken fajita, vegetables, Texas sauce, mozzarella",
+     "prices": {
+      "m": 19500,
+      "l": 26000
+     }
+    },
+    {
+     "id": "pizza-sujuk-and-kiri-pizza",
+     "ar": "سجق كيري",
+     "en": "Sujuk & Kiri pizza",
+     "desc_ar": "صوص البيتزا + سجق + جبنه كيري + مزريال",
+     "desc_en": "Pizza sauce, sujuk, Kiri cheese, mozzarella",
+     "prices": {
+      "m": 20000,
+      "l": 27500
+     }
+    },
+    {
+     "id": "pizza-tuna-pizza",
+     "ar": "بيتزا تونة",
+     "en": "Tuna pizza",
+     "desc_ar": "قطع التونة، خضروات، موزريال",
+     "desc_en": "Tuna, vegetables, mozzarella",
+     "prices": {
+      "m": 20000,
+      "l": 24000
+     }
+    },
+    {
+     "id": "pizza-qasr-el-mostafa-pizza",
+     "ar": "بيتزا قصر المصطفي",
+     "en": "Qasr El Mostafa pizza",
+     "desc_ar": "تشكيلة من اللحم المفروم، السجق، السوسيس، الخضروات، الموزريال",
+     "desc_en": "Minced beef, sujuk, sausage, vegetables, mozzarella",
+     "prices": {
+      "m": 20500,
+      "l": 25000
+     }
+    },
+    {
+     "id": "pizza-seafood-pizza",
+     "ar": "بيتزا سي فوود",
+     "en": "Seafood pizza",
+     "desc_ar": "تشكيلة من الجمبري، الكاليماري، الكابوريا، خضروات، موزريال",
+     "desc_en": "Shrimp, calamari, crab, vegetables, mozzarella",
+     "prices": {
+      "m": 24000,
+      "l": 32000
+     }
+    },
+    {
+     "id": "pizza-shrimp-pizza",
+     "ar": "بيتزا جمبري",
+     "en": "Shrimp pizza",
+     "desc_ar": "جمبري، خضروات، موزريال",
+     "desc_en": "Shrimp, vegetables, mozzarella",
+     "prices": {
+      "m": 34000,
+      "l": 40000
+     }
+    }
+   ]
+  },
+  {
+   "id": "crepe",
+   "ar": "الكريب",
+   "en": "Crêpes",
+   "items": [
+    {
+     "id": "crepe-fried-potato-cr-pe",
+     "ar": "كريب بطاطس محمرة",
+     "en": "Fried potato crêpe",
+     "desc_ar": "بطاطس محمرة، خضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Fried potatoes, vegetables, ketchup, mayo, mozzarella",
+     "price": 8000
+    },
+    {
+     "id": "crepe-beef-kofta-cr-pe",
+     "ar": "كريب كفتة لحم",
+     "en": "Beef kofta crêpe",
+     "desc_ar": "كفتة، خضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Kofta, vegetables, ketchup, mayo, mozzarella",
+     "price": 12000
+    },
+    {
+     "id": "crepe-breaded-chicken-cr-pe",
+     "ar": "كريب فراخ بانية",
+     "en": "Breaded chicken crêpe",
+     "desc_ar": "فراخ بانية، خضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Breaded chicken, vegetables, ketchup, mayo, mozzarella",
+     "price": 12000
+    },
+    {
+     "id": "crepe-shish-tawook-cr-pe",
+     "ar": "كريب شيش طاووق",
+     "en": "Shish tawook crêpe",
+     "desc_ar": "شيش طاووق، خضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Shish tawook, vegetables, ketchup, mayo, mozzarella",
+     "price": 12500
+    },
+    {
+     "id": "crepe-chicken-cr-pe",
+     "ar": "كريب فراخ",
+     "en": "Chicken crêpe",
+     "desc_ar": "قطع الفراخ الطري مع الخضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Tender chicken pieces with vegetables, ketchup, mayo, mozzarella",
+     "price": 13000
+    },
+    {
+     "id": "crepe-zinger-cr-pe",
+     "ar": "كريب زنجر",
+     "en": "Zinger crêpe",
+     "desc_ar": "قطع الدجاج المتبلة بالصوص الحار، خضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Chicken marinated in hot sauce, vegetables, ketchup, mayo, mozzarella",
+     "price": 13500
+    },
+    {
+     "id": "crepe-minced-beef-cr-pe",
+     "ar": "كريب لحمة مفرومة",
+     "en": "Minced beef crêpe",
+     "desc_ar": "لحم مفروم، خضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Minced beef, vegetables, ketchup, mayo, mozzarella",
+     "price": 14000
+    },
+    {
+     "id": "crepe-chicken-bbq-cr-pe",
+     "ar": "كريب اتشيكن باربكيو",
+     "en": "Chicken BBQ crêpe",
+     "desc_ar": "فراخ + لحم مدخن + مزريال + خضار + صوص باربيكيو + زيتون",
+     "desc_en": "Chicken, smoked beef, mozzarella, vegetables, BBQ sauce, olives",
+     "price": 14000
+    },
+    {
+     "id": "crepe-chicken-ranch-cr-pe",
+     "ar": "كريب اتشيكن رانش",
+     "en": "Chicken ranch crêpe",
+     "desc_ar": "اتشيكن استربس + مزريال + خضار + صوص رانش",
+     "desc_en": "Chicken strips, mozzarella, vegetables, ranch sauce",
+     "price": 14000
+    },
+    {
+     "id": "crepe-on-fire-cr-pe",
+     "ar": "كريب اون فاير",
+     "en": "On Fire crêpe",
+     "desc_ar": "استربس + تريك مدخن + صوص اون فاير + مزريال",
+     "desc_en": "Chicken strips, smoked turkey, On Fire sauce, mozzarella",
+     "price": 14000
+    },
+    {
+     "id": "crepe-beef-burger-cr-pe",
+     "ar": "كريب برجر لحم",
+     "en": "Beef burger crêpe",
+     "desc_ar": "برجر لحم، خضروات، كاتشب، مايونيز، موزريال",
+     "desc_en": "Beef burger, vegetables, ketchup, mayo, mozzarella",
+     "price": 14000
+    },
+    {
+     "id": "crepe-mighty-zinger-cr-pe",
+     "ar": "كريب مايتي زنجر",
+     "en": "Mighty zinger crêpe",
+     "desc_ar": "زنجر اسبايسي + لحم مدخن + مزريال + مكس صوصات",
+     "desc_en": "Spicy zinger, smoked beef, mozzarella, mixed sauces",
+     "price": 14500
+    },
+    {
+     "id": "crepe-qasr-el-mostafa-cr-pe",
+     "ar": "كريب قصر المصطفي",
+     "en": "Qasr El Mostafa crêpe",
+     "desc_ar": "تشكيلة من السالمي، السجق، السوسيس، الخضروات، الكاتشب، المايونيز، الموزريال",
+     "desc_en": "Salami, sujuk, sausage, vegetables, ketchup, mayo, mozzarella",
+     "price": 15500
+    },
+    {
+     "id": "crepe-spicy-fajita-mix-cr-pe-with-smoked-beef",
+     "ar": "كريب فاهيتا يك مكس اسبايسي بي اللحم المدخن",
+     "en": "Spicy fajita mix crêpe with smoked beef",
+     "desc_ar": "فاهيتا اسبايسي + لحم مدخن + خضار + مزريال + زيتون + هريسه",
+     "desc_en": "Spicy fajita, smoked beef, vegetables, mozzarella, olives, harissa",
+     "price": 17500
+    },
+    {
+     "id": "crepe-original-fajita-mix-cr-pe-with-smoked-be",
+     "ar": "كريب فاهيتا يك مكس اورجينال بي اللحم المدخن",
+     "en": "Original fajita mix crêpe with smoked beef",
+     "desc_ar": "فاهيتا يك مكس اورجينال بي اللحم المدخن + مزريال",
+     "desc_en": "Original fajita mix with smoked beef, mozzarella",
+     "price": 17500
+    },
+    {
+     "id": "crepe-mixed-grill-cr-pe",
+     "ar": "كريب مكس جريل",
+     "en": "Mixed grill crêpe",
+     "desc_ar": "كفته + برجر + سجق + مزريال + زيتون + خضار",
+     "desc_en": "Kofta, burger, sujuk, mozzarella, olives, vegetables",
+     "price": 17500
+    },
+    {
+     "id": "crepe-mixed-fried-chicken-cr-pe",
+     "ar": "كريب مكس فرايد اتشيكن",
+     "en": "Mixed fried chicken crêpe",
+     "desc_ar": "استربس + زنجر + بانيه + تريك مدخن + مزريال + صوص الرانش او التكساس",
+     "desc_en": "Chicken strips, zinger, breaded chicken, smoked turkey, mozzarella, ranch or Texas sauce",
+     "price": 17500
+    }
+   ]
+  },
+  {
+   "id": "feteer-savory",
+   "ar": "الفطير الحادق",
+   "en": "Savory feteer",
+   "sizes": [
+    {
+     "id": "m",
+     "ar": "وسط",
+     "en": "Medium"
+    },
+    {
+     "id": "l",
+     "ar": "لارج",
+     "en": "Large"
+    }
+   ],
+   "items": [
+    {
+     "id": "feteer-savory-lenten-mushroom-feteer",
+     "ar": "فطيرة صيامي مشروم",
+     "en": "Lenten mushroom feteer",
+     "desc_ar": "شرائح مشروم، خضروات",
+     "desc_en": "Mushroom slices, vegetables",
+     "prices": {
+      "m": 14000,
+      "l": 19000
+     }
+    },
+    {
+     "id": "feteer-savory-rumi-cheese-feteer",
+     "ar": "فطير جبنة رومي",
+     "en": "Rumi cheese feteer",
+     "desc_ar": "جبنة رومي، خضروات، جبنة موزاريال",
+     "desc_en": "Rumi cheese, vegetables, mozzarella",
+     "prices": {
+      "m": 17500,
+      "l": 20500
+     }
+    },
+    {
+     "id": "feteer-savory-sausage-feteer",
+     "ar": "فطيرة سوسيس",
+     "en": "Sausage feteer",
+     "desc_ar": "قطع السوسيس، جبنة رومي، موزريال، خضروات",
+     "desc_en": "Sausage pieces, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 17500,
+      "l": 22500
+     }
+    },
+    {
+     "id": "feteer-savory-salami-feteer",
+     "ar": "فطيرة سالمي",
+     "en": "Salami feteer",
+     "desc_ar": "شرائح السالمي، جبنة رومي، موزريال، خضروات",
+     "desc_en": "Salami slices, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 17500,
+      "l": 21500
+     }
+    },
+    {
+     "id": "feteer-savory-mixed-cheese-feteer",
+     "ar": "فطيرة مكس جبن",
+     "en": "Mixed cheese feteer",
+     "desc_ar": "تشكيلة من الجبنة الكيري، الجبنة الموزريال، الجبنة الرومي، الجبنة الشيدر، صوص الجبنة الشيدر مع الخضروات",
+     "desc_en": "Kiri, mozzarella, rumi and cheddar cheeses, cheddar sauce, with vegetables",
+     "prices": {
+      "m": 18500,
+      "l": 25500
+     }
+    },
+    {
+     "id": "feteer-savory-lamb-sujuk-feteer",
+     "ar": "فطيرة سجق ضاني",
+     "en": "Lamb sujuk feteer",
+     "desc_ar": "سجق ضاني، جبنة رومي، موزاريال، خضروات",
+     "desc_en": "Lamb sujuk, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 18500,
+      "l": 26000
+     }
+    },
+    {
+     "id": "feteer-savory-basterma-feteer",
+     "ar": "فطيرة بسطرمة",
+     "en": "Basterma feteer",
+     "desc_ar": "شرائح البسطرمة، جبنة رومي، موزريال، خضروات",
+     "desc_en": "Basterma slices, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 18500,
+      "l": 23000
+     }
+    },
+    {
+     "id": "feteer-savory-chicken-feteer",
+     "ar": "فطيرة فراخ",
+     "en": "Chicken feteer",
+     "desc_ar": "مكونة مع قطع اللحم الطري، جبنة رومي، موزريال، خضروات",
+     "desc_en": "Made with tender meat pieces, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 19000,
+      "l": 27500
+     }
+    },
+    {
+     "id": "feteer-savory-minced-beef-feteer",
+     "ar": "فطيرة لحمة مفرومة",
+     "en": "Minced beef feteer",
+     "desc_ar": "لحمة مفرومة بتتبيلة قصر المصطفي المميزة، جبنة رومي، موزريال، خضروات",
+     "desc_en": "Minced beef in Qasr El Mostafa's signature seasoning, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 22000,
+      "l": 30000
+     }
+    },
+    {
+     "id": "feteer-savory-tuna-feteer",
+     "ar": "فطيرة تونة",
+     "en": "Tuna feteer",
+     "desc_ar": "قطع التونة، جبنة رومي، موزريال، خضروات",
+     "desc_en": "Tuna, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 23000,
+      "l": 30000
+     }
+    },
+    {
+     "id": "feteer-savory-seafood-feteer",
+     "ar": "فطيرة سي فوود",
+     "en": "Seafood feteer",
+     "desc_ar": "كاليماري، كابوريا، جمبري، جبنة موزريال، رومي، خضروات",
+     "desc_en": "Calamari, crab, shrimp, mozzarella, rumi cheese, vegetables",
+     "prices": {
+      "m": 23500,
+      "l": 33000
+     }
+    },
+    {
+     "id": "feteer-savory-qasr-el-mostafa-feteer",
+     "ar": "فطيرة قصر المصطفي",
+     "en": "Qasr El Mostafa feteer",
+     "desc_ar": "مزيج من اللحم المفروم، سجق، سوسيس، جبنة رومي، موزريال، خضروات",
+     "desc_en": "Minced beef, sujuk, sausage, rumi cheese, mozzarella, vegetables",
+     "prices": {
+      "m": 24000,
+      "l": 30000
+     }
+    }
+   ]
+  },
+  {
+   "id": "sweets",
+   "ar": "الحلو",
+   "en": "Desserts",
+   "items": [
+    {
+     "id": "sweets-rice-pudding",
+     "ar": "ارز باللبن",
+     "en": "Rice pudding",
+     "price": 2500
+    },
+    {
+     "id": "sweets-rice-pudding-with-nuts",
+     "ar": "ارز باللبن والمكسرات",
+     "en": "Rice pudding with nuts",
+     "price": 3000
+    },
+    {
+     "id": "sweets-plain-muhallabia",
+     "ar": "مهلبيه سادة",
+     "en": "Plain muhallabia",
+     "price": 3500
+    },
+    {
+     "id": "sweets-muhallabia-with-nuts",
+     "ar": "مهلبية بالمكسرات",
+     "en": "Muhallabia with nuts",
+     "price": 4000
+    },
+    {
+     "id": "sweets-om-ali",
+     "ar": "ام علي",
+     "en": "Om Ali",
+     "price": 7000
+    }
+   ]
+  },
+  {
+   "id": "feteer-sweet",
+   "ar": "الفطير الحلو",
+   "en": "Sweet feteer",
+   "items": [
+    {
+     "id": "feteer-sweet-sugar-feteer",
+     "ar": "فطيرة سكر",
+     "en": "Sugar feteer",
+     "desc_ar": "فطيرة حلو سكر بنكهة قصر المصطفي المميزة",
+     "desc_en": "Sweet sugar feteer with Qasr El Mostafa's signature flavor",
+     "price": 6000
+    },
+    {
+     "id": "feteer-sweet-sugar-and-milk-feteer",
+     "ar": "فطيرة سكر ولبن",
+     "en": "Sugar & milk feteer",
+     "desc_ar": "فطيرة محشوة بخليط السكر مع اللبن الكريمي",
+     "desc_en": "Filled with sugar and creamy milk",
+     "price": 7000
+    },
+    {
+     "id": "feteer-sweet-custard-feteer",
+     "ar": "فطيرة كاستر",
+     "en": "Custard feteer",
+     "desc_ar": "فطيرة محشوة بالكاستر مع السكر واللبن",
+     "desc_en": "Filled with custard, sugar and milk",
+     "price": 7000
+    },
+    {
+     "id": "feteer-sweet-cream-and-honey-feteer",
+     "ar": "فطيرة قشطة وعسل",
+     "en": "Cream & honey feteer",
+     "desc_ar": "فطيرة محشوة بالقشطة، العسل، اللبن، الكاسترد",
+     "desc_en": "Filled with clotted cream (qeshta), honey, milk and custard",
+     "price": 10000
+    },
+    {
+     "id": "feteer-sweet-chocolate-feteer",
+     "ar": "فطيرة شيكولاتة",
+     "en": "Chocolate feteer",
+     "desc_ar": "فطيرة محشوة بالشيكولاتة والبندق والكاسترد",
+     "desc_en": "Filled with chocolate, hazelnuts and custard",
+     "price": 12000
+    },
+    {
+     "id": "feteer-sweet-konafa-and-basbousa-feteer",
+     "ar": "فطيرة كنافة وبسبوسة",
+     "en": "Konafa & basbousa feteer",
+     "desc_ar": "فطيرة محشوة كنافة، بسبوسة، سكر، كاسترد",
+     "desc_en": "Filled with konafa, basbousa, sugar and custard",
+     "price": 12000
+    },
+    {
+     "id": "feteer-sweet-qasr-el-mostafa-sweet-feteer",
+     "ar": "فطيرة حلو قصر المصطفي",
+     "en": "Qasr El Mostafa sweet feteer",
+     "desc_ar": "فطيرة محشوة بالبسبوسة، كنافة، قشطة، عسل، مكسرات",
+     "desc_en": "Filled with basbousa, konafa, qeshta, honey and nuts",
+     "price": 15000
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "ar": "مشروبات",
+   "en": "Drinks",
+   "items": [
+    {
+     "id": "drinks-large-water",
+     "ar": "مياة كبيرة",
+     "en": "Large water",
+     "price": 1000
+    },
+    {
+     "id": "drinks-soft-drink",
+     "ar": "سوفت درينك",
+     "en": "Soft drink",
+     "price": 2500
+    },
+    {
+     "id": "drinks-birell",
+     "ar": "بيريل",
+     "en": "Birell",
+     "price": 3000
+    },
+    {
+     "id": "drinks-schweppes",
+     "ar": "شويبس",
+     "en": "Schweppes",
+     "price": 3000
+    },
+    {
+     "id": "drinks-fayrouz",
+     "ar": "فيروز",
+     "en": "Fayrouz",
+     "price": 3000
+    },
+    {
+     "id": "drinks-pepsi-1-l",
+     "ar": "بيبسي لتر",
+     "en": "Pepsi (1 L)",
+     "price": 3000
+    }
+   ]
+  },
+  {
+   "id": "juices",
+   "ar": "عصائر فريش",
+   "en": "Fresh juices",
+   "items": [
+    {
+     "id": "juices-lemon-mint-juice",
+     "ar": "عصير ليمون بالنعناع",
+     "en": "Lemon mint juice",
+     "price": 5000
+    },
+    {
+     "id": "juices-fresh-mango-juice",
+     "ar": "عصير مانجو فريش",
+     "en": "Fresh mango juice",
+     "price": 6500
+    },
+    {
+     "id": "juices-fresh-cantaloupe-juice",
+     "ar": "عصير كانتلوب فريش",
+     "en": "Fresh cantaloupe juice",
+     "price": 6500
+    }
+   ]
+  }
+ ]
+}

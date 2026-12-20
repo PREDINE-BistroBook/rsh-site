@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قصر المصطفى · Qasr El-Mostafa</title>
+<meta name="description" content="قصر المصطفى: مشويات، طواجن، بيتزا، كريب وفطير. اطلب أونلاين توصيل أو استلام من المطعم. Grills, tagines, pizza, crepe and feteer: order online for delivery or pickup.">
+<meta name="theme-color" content="#2b2725">
+<link rel="icon" href="favicon.ico"><link rel="icon" href="img/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"></header>
+<main id="main"></main>
+<footer class="foot"><img src="img/logo.svg" alt="" width="54" height="54"><div id="foot"></div></footer>
+<script src="app.js"></script>
+<script>
+(async function () {
+  const D = Qasr, T = D.T, esc = D.esc, I = D.ICON;
+  let data = await D.menu();
+  function render() {
+    D.header("home");
+    document.title = T("Qasr El-Mostafa · Order online", "قصر المصطفى · اطلب أونلاين");
+    const s = data.site, cats = data.menu.categories;
+    const online = s.online && (s.delivery || s.pickup);
+    const feat = cats.flatMap((c) => c.items.filter((i) => i.featured).map((i) => ({ i, c })));
+    const from = (i) => (i.prices ? Math.min(...Object.values(i.prices)) : i.price);
+    const perks = [s.delivery && [I.bike, T("Delivery", "توصيل")], s.pickup && [I.bag, T("Pickup from the restaurant", "استلام من المطعم")], [I.cash, T("Cash on delivery", "الدفع كاش عند الاستلام")], s.eta_min && [I.clock, T(`About ${s.eta_min} min`, `حوالي ${s.eta_min} دقيقة`)]].filter(Boolean);
+    const contacts = [
+      s.phone && `<a class="btn ghost" href="${D.tel(s.phone)}">${I.phone} ${esc(s.phone)}</a>`,
+      s.whatsapp && `<a class="btn ghost" href="${D.wa(s.whatsapp)}" target="_blank" rel="noopener">${I.wa} ${T("WhatsApp", "واتساب")}</a>`,
+      s.maps && `<a class="btn ghost" href="${esc(s.maps)}" target="_blank" rel="noopener">${I.pin} ${T("Directions", "الاتجاهات")}</a>`,
+      s.instagram && `<a class="btn ghost" href="${esc(s.instagram)}" target="_blank" rel="noopener">${I.ig} Instagram</a>`,
+      s.facebook && `<a class="btn ghost" href="${esc(s.facebook)}" target="_blank" rel="noopener">Facebook</a>`,
+    ].filter(Boolean);
+    const addr = T(s.address_en, s.address_ar), hours = T(s.hours_en, s.hours_ar);
+    document.getElementById("main").innerHTML = `
+      <section class="hero"><div class="in"><div>
+        <h1>${T("Qasr El-Mostafa", "قصر المصطفى")}<span class="alt" lang="${D.lang === "ar" ? "en" : "ar"}">${D.lang === "ar" ? "Qasr El-Mostafa" : "قصر المصطفى"}</span></h1>
+        <p class="tag">${T("Grills · Tagines · Pizza · Crepe · Feteer", "مشويات · طواجن · بيتزا · كريب · فطير")}</p>
+        <p class="lead">${online ? T("The whole menu, ordered from your phone: choose your dishes, tell us where to bring them or come and pick them up, and pay cash when they reach you.", "المنيو كله من موبايلك: اختار أصنافك، قولنا نوصلها فين أو تعالى استلمها من المطعم، وادفع كاش لما الطلب يوصلك.") : T("Browse the whole menu. Online ordering is paused right now: call us to order.", "اتفرج على المنيو كله. الطلب أونلاين متوقف دلوقتي، كلمنا واطلب بالتليفون.")}</p>
+        <div class="cta on-dark"><a class="btn gold" href="menu.html">${online ? T("Order online", "اطلب أونلاين") : T("See the menu", "شوف المنيو")}</a>${s.phone ? `<a class="btn ghost" href="${D.tel(s.phone)}">${I.phone} ${T("Call to order", "اطلب بالتليفون")}</a>` : ""}</div>
+        <div class="perks">${perks.map(([ic, t]) => `<span>${ic}${t}</span>`).join("")}</div>
+      </div><img class="seal" src="img/logo.svg" alt="" width="300" height="300"></div></section>
+      <div class="wrap">
+        ${online ? `<h2 class="sec">${T("How ordering works", "إزاي تطلب")}</h2>
+        <div class="steps"><div><b>${T("Pick your dishes", "اختار أصنافك")}</b><p>${T("Tap + next to anything on the menu. Pizza, feteer and grills ask for the size.", "دوس + جنب أي صنف. البيتزا والفطير والمشويات هتسألك على الحجم.")}</p></div>
+          <div><b>${T("Delivery or pickup", "توصيل أو استلام")}</b><p>${T("Leave your name, phone and address, or choose to pick it up yourself.", "اكتب اسمك وتليفونك وعنوانك، أو اختار إنك تستلم من المطعم.")}</p></div>
+          <div><b>${T("Pay when it arrives", "ادفع لما يوصل")}</b><p>${T("Cash on delivery or at the counter. Follow your order live on this site.", "كاش عند الاستلام أو في المطعم، وتابع طلبك خطوة بخطوة من الموقع.")}</p></div></div>` : ""}
+        ${feat.length ? `<h2 class="sec">${T("House favourites", "أطباق البيت")}</h2><p class="sub">${T("The dishes on the first page of our menu.", "الأطباق اللي على أول صفحة في المنيو بتاعنا.")}</p>
+        <div class="feat">${feat.map(({ i, c }) => `<a class="fcard" href="menu.html#i-${esc(i.id)}"><div class="ph">${i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy">` : `<span class="mono" aria-hidden="true">${esc(i.ar.split(" ")[0])}</span>`}</div><div class="b"><b>${esc(T(i.en, i.ar))}</b><small>${esc(T(c.en, c.ar))}</small><div class="pr">${D.money(from(i))}</div></div></a>`).join("")}</div>` : ""}
+        <h2 class="sec">${T("The menu", "المنيو")}</h2><p class="sub">${T(`${cats.length} sections, ${cats.reduce((a, c) => a + c.items.length, 0)} dishes.`, `${cats.length} قسم، ${cats.reduce((a, c) => a + c.items.length, 0)} صنف.`)}</p>
+        <div class="cats">${cats.map((c) => `<a href="menu.html#${esc(c.id)}"><b>${esc(T(c.en, c.ar))}</b><small>${esc(D.lang === "ar" ? c.en : c.ar)} · ${c.items.length}</small></a>`).join("")}</div>
+        ${contacts.length || addr || hours ? `<h2 class="sec" id="visit">${T("Find us", "تواصل معانا")}</h2><div class="visit">
+          ${addr || s.maps ? `<div class="card"><h3>${T("The restaurant", "المطعم")}</h3>${addr ? `<p>${esc(addr)}</p>` : ""}${hours ? `<p>${esc(hours)}</p>` : ""}</div>` : ""}
+          ${contacts.length ? `<div class="card"><h3>${T("Call or message us", "كلمنا")}</h3><div class="row">${contacts.join("")}</div></div>` : ""}</div>` : ""}
+      </div>`;
+    document.getElementById("foot").innerHTML = `${T("Qasr El-Mostafa", "قصر المصطفى")} · ${T("All prices in Egyptian pounds.", "جميع الأسعار بالجنيه المصري.")}`;
+  }
+  render();
+  document.addEventListener("qasr:lang", render);
+})();
+</script>
+</body>
+</html>

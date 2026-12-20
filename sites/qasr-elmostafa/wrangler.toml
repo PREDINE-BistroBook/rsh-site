@@ -1,0 +1,27 @@
+name = "qasr-elmostafa"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Custom domain: uncomment once the domain is bought and added as a zone on our Cloudflare account
+# (keep it in our account, never the client's: playbook Step 3).
+# routes = [
+#   { pattern = "qasrelmostafa.com", custom_domain = true },
+#   { pattern = "www.qasrelmostafa.com", custom_domain = true },
+# ]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# Orders, staff logins, the live menu, settings.
+[[d1_databases]]
+binding = "DB"
+database_name = "qasr-elmostafa"
+database_id = "263cb448-0895-4377-93a9-b460d6f3ef1d"   # the qasr-elmostafa D1 on our account (created 2026-12-20)
+
+# Secrets (never committed), set with `npx wrangler secret put NAME`:
+#   SESSION_SECRET, ADMIN_BOOTSTRAP_USER, ADMIN_BOOTSTRAP_PASSWORD
+#   POS_WEBHOOK_URL, POS_WEBHOOK_SECRET   (optional: once the restaurant's POS is connected, every new order is sent there)
+[vars]
+SITE_URL = ""   # empty = the address the staff screen is opened from; set to the custom domain before printing table QR cards
