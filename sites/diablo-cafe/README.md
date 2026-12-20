@@ -4,7 +4,7 @@ A Locali & Ordinazioni build for **Diablo Cafe & Restaurant** (24 El-Rashidy St,
 
 Sources: the café's own menu PDF ("Diablo cafe menu 2025 updated", 42 pages, transcribed into `public/menu.json`: 240 dishes in 24 categories, EN + AR, EGP), their logo and links from linktr.ee/diablocafe, and the category photos from the photo pages of that menu PDF (`public/img/cat/`).
 
-Status: **demo live since 2026-12-20 at https://diablo-cafe.hashesha.workers.dev** (Worker `diablo-cafe` and D1 `diablo-cafe` on our Cloudflare account; 10 demo tables; owner login `owner`, password given to Ash in the session, to be changed in *Team*). No domain yet: buy it, then add it to our Cloudflare account (playbook Step 3: the domain stays in our account). If the café doesn't sign, take the demo down: `npx wrangler delete diablo-cafe` (playbook: demos left live cost attention).
+Status: **demo live since 2026-12-20 at https://diablo-cafe.hashesha.workers.dev** (Worker `diablo-cafe` and D1 `diablo-cafe` on our Cloudflare account; 10 demo tables; owner login `owner`, password handed over in the Claude session that deployed it, to be changed in *Team*). No domain yet: buy it, then add it to our Cloudflare account (playbook Step 3: the domain stays in our account). If the café doesn't sign, take the demo down: `npx wrangler delete diablo-cafe` (playbook: demos left live cost attention).
 
 ## What it does
 
