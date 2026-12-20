@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu · Diablo Cafe & Restaurant</title>
+<meta name="theme-color" content="#1e3529">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"></header>
+<div class="chips"><div class="in" id="chips"></div></div>
+<div class="notice" id="notice" hidden></div>
+<main id="sections"></main>
+<footer class="foot"><img src="img/logo.png" alt=""><div id="foot"></div></footer>
+<div class="bar" id="bar"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h"><div class="pane" id="pane"></div></div>
+<script src="app.js"></script>
+<script>
+(async function () {
+  const D = Diablo, T = D.T, esc = D.esc;
+  const qs = new URLSearchParams(location.search);
+  const TABLE = qs.get("t"), KEY = qs.get("k");
+  let data = await D.menu(TABLE ? `?t=${encodeURIComponent(TABLE)}&k=${encodeURIComponent(KEY || "")}` : "");
+  const ordering = () => !!(TABLE && data.table_ok && data.site.ordering);
+  const CART = "diablo_cart_" + TABLE, MINE = "diablo_orders_" + TABLE;
+  let cart = JSON.parse(localStorage.getItem(CART) || "{}");          // { itemId: qty }
+  let mine = JSON.parse(localStorage.getItem(MINE) || "[]");          // [{ id, token, at }]
+  mine = mine.filter((o) => Date.now() - o.at < 12 * 3600e3);        // a visit, not forever
+  const items = () => new Map(data.menu.categories.flatMap((c) => c.items).map((i) => [i.id, i]));
+  const saveCart = () => localStorage.setItem(CART, JSON.stringify(cart));
+  const saveMine = () => localStorage.setItem(MINE, JSON.stringify(mine));
+  const ST = { new: ["Received", "الطلب وصل"], preparing: ["Being prepared", "بيتحضر"], ready: ["Ready", "جاهز"], served: ["Served", "اتقدم"], cancelled: ["Cancelled", "اتلغى"] };
+  const st = (s) => T(...(ST[s] || [s, s]));
+
+  function render() {
+    D.header("menu", TABLE && data.table_ok ? `<span class="tablepill">${T("Table", "ترابيزة")} ${esc(TABLE)}</span>` : "");
+    document.title = T("Menu · Diablo Cafe & Restaurant", "المنيو · ديابلو كافيه");
+    const cats = data.menu.categories;
+    document.getElementById("chips").innerHTML = cats.map((c) => `<a href="#${esc(c.id)}">${esc(T(c.en, c.ar))}</a>`).join("");
+    const n = document.getElementById("notice");
+    let msg = "";
+    if (TABLE && data.table_ok === false) msg = T("This table code isn't valid any more. Please ask the staff for help.", "كود الترابيزة ده مش شغال. من فضلك اسأل حد من الطاقم.");
+    else if (TABLE && data.table_ok && !data.site.ordering) msg = T("Ordering from the table is paused right now: please order from the staff.", "الطلب من الترابيزة متوقف دلوقتي، اطلب من الويتر.");
+    else if (!TABLE) msg = T("At the café? Scan the QR code on your table to order from here.", "في الكافيه؟ امسح الكود اللي على الترابيزة عشان تطلب من هنا.");
+    n.hidden = !msg; n.innerHTML = msg ? `<div>${esc(msg)}</div>` : "";
+    const can = ordering();
+    document.getElementById("sections").innerHTML = cats.map((c) => {
+      const img = D.IMG[c.id];
+      return `<section class="msec" id="${esc(c.id)}"><div class="mhead ${img ? "" : "noimg"}">${img ? `<img src="img/cat/${img}.webp" alt="" loading="lazy" width="150" height="212">` : ""}<div>
+        <h2>${esc(D.lang === "ar" ? c.ar : c.en)}<span class="ar" lang="${D.lang === "ar" ? "en" : "ar"}">${esc(D.lang === "ar" ? c.en : c.ar)}</span></h2>
+        ${T(c.note_en, c.note_ar) ? `<p class="note">${esc(T(c.note_en, c.note_ar))}</p>` : ""}</div></div>
+        <div class="items">${c.items.map((i) => itemHtml(i, can)).join("")}</div></section>`;
+    }).join("");
+    document.getElementById("foot").textContent = T("Prices in Egyptian pounds.", "الأسعار بالجنيه المصري.") + (data.site.service_pct || data.site.vat_pct ? " " + T(`Service ${data.site.service_pct}% and VAT ${data.site.vat_pct}% are added on the bill.`, `بيتضاف ${data.site.service_pct}% خدمة و${data.site.vat_pct}% ضريبة على الفاتورة.`) : "");
+    bar();
+    spy();
+  }
+  function itemHtml(i, can) {
+    const q = cart[i.id] || 0;
+    const act = !can || i.soldout ? "" : q ? `<span class="step"><button type="button" data-minus="${esc(i.id)}" aria-label="${T("One less", "واحد أقل")}">−</button><span aria-live="polite">${q}</span><button type="button" data-plus="${esc(i.id)}" aria-label="${T("One more", "واحد كمان")}">+</button></span>` : `<button class="add" type="button" data-plus="${esc(i.id)}" aria-label="${esc(T("Add " + i.en, "أضف " + i.ar))}">+</button>`;
+    const desc = T(i.desc_en, i.desc_ar);
+    return `<div class="it ${i.soldout ? "out" : ""}" id="i-${esc(i.id)}"><div class="nm">${esc(T(i.en, i.ar))}<span class="alt" lang="${D.lang === "ar" ? "en" : "ar"}">${esc(D.lang === "ar" ? i.en : i.ar)}</span></div>
+      <div class="pr" data-out="${T("Sold out", "خلصان")}">${D.money(i.price)}</div>${desc ? `<div class="ds">${esc(desc)}</div>` : ""}<div class="act">${act}</div></div>`;
+  }
+  function refreshItem(id) {
+    const i = items().get(id), el = document.getElementById("i-" + id);
+    if (i && el) el.outerHTML = itemHtml(i, ordering());
+    bar();
+  }
+  document.addEventListener("click", (e) => {
+    const p = e.target.closest("[data-plus]"), m = e.target.closest("[data-minus]");
+    if (p) { const id = p.dataset.plus; cart[id] = Math.min(20, (cart[id] || 0) + 1); saveCart(); refreshItem(id); if (sheetOpen === "cart") cartView(); }
+    if (m) { const id = m.dataset.minus; cart[id] = (cart[id] || 0) - 1; if (cart[id] <= 0) delete cart[id]; saveCart(); refreshItem(id); if (sheetOpen === "cart") cartView(); }
+  });
+
+  // ----- the bar at the bottom -----
+  function cartLines() { const map = items(); return Object.entries(cart).map(([id, qty]) => ({ it: map.get(id), qty })).filter((l) => l.it && !l.it.soldout); }
+  function bar() {
+    const b = document.getElementById("bar");
+    if (!ordering()) { b.innerHTML = mine.length ? `<button class="btn ghost" type="button" id="b-mine">${T("My orders", "طلباتي")}</button>` : ""; }
+    else {
+      const ls = cartLines(), n = ls.reduce((a, l) => a + l.qty, 0), tot = ls.reduce((a, l) => a + l.qty * l.it.price, 0);
+      b.innerHTML = (mine.length ? `<button class="btn ghost" type="button" id="b-mine">${T("My orders", "طلباتي")}</button>` : `<button class="btn ghost" type="button" id="b-mine">${T("Waiter / bill", "الويتر / الحساب")}</button>`) +
+        (n ? `<button class="btn" type="button" id="b-cart">${T("Your order", "طلبك")} (${n}) · ${D.money(tot)}</button>` : "");
+    }
+    const c = document.getElementById("b-cart"), mm = document.getElementById("b-mine");
+    if (c) c.onclick = () => open("cart");
+    if (mm) mm.onclick = () => open("mine");
+  }
+
+  // ----- the sheet: cart, my orders, the bill -----
+  let sheetOpen = null, poll = null, lastFocus = null;
+  const sheet = document.getElementById("sheet"), pane = document.getElementById("pane");
+  function open(which) {
+    lastFocus = document.activeElement; sheetOpen = which; sheet.classList.add("open");
+    (which === "cart" ? cartView : which === "bill" ? billView : mineView)();
+    clearInterval(poll); if (which !== "cart") poll = setInterval(() => (sheetOpen === "bill" ? billView : mineView)(true), 8000);
+  }
+  function close() { sheet.classList.remove("open"); sheetOpen = null; clearInterval(poll); lastFocus && lastFocus.focus && lastFocus.focus(); }
+  sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".x")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetOpen) close(); });
+  const head = (title) => `<button class="x" type="button" aria-label="${T("Close", "إغلاق")}">✕</button><h3 id="sheet-h">${title}</h3>`;
+
+  function cartView() {
+    const ls = cartLines(), tot = ls.reduce((a, l) => a + l.qty * l.it.price, 0);
+    pane.innerHTML = head(T("Your order", "طلبك") + ` · ${T("Table", "ترابيزة")} ${esc(TABLE)}`) +
+      (ls.length ? ls.map((l) => `<div class="line"><div><b>${esc(T(l.it.en, l.it.ar))}</b></div><span class="step"><button type="button" data-minus="${esc(l.it.id)}" aria-label="${T("One less", "واحد أقل")}">−</button><span>${l.qty}</span><button type="button" data-plus="${esc(l.it.id)}" aria-label="${T("One more", "واحد كمان")}">+</button></span><span class="p">${D.money(l.qty * l.it.price)}</span></div>`).join("") +
+        `<div class="tot"><span>${T("Total", "الإجمالي")}</span><span>${D.money(tot)}</span></div>
+        <label class="f" for="note">${T("Anything the kitchen should know?", "ملاحظة للمطبخ؟")}</label><textarea id="note" rows="2" maxlength="300" placeholder="${T("No onions, extra ice…", "من غير بصل، تلج زيادة…")}"></textarea>
+        <p style="color:var(--muted);font-size:14px">${T("You pay at the end, at the table or the counter.", "الحساب في الآخر، على الترابيزة أو الكاشير.")}</p>
+        <button class="btn" type="button" id="send" style="width:100%">${T("Send to the kitchen", "ابعت الطلب")}</button>`
+        : `<p>${T("Nothing here yet: tap + next to a dish.", "لسه مفيش حاجة، دوس + جنب أي صنف.")}</p>`);
+    const s = document.getElementById("send");
+    if (s) s.onclick = send;
+    pane.querySelector(".x").focus();
+  }
+  async function send() {
+    const s = document.getElementById("send"); s.disabled = true;
+    try {
+      const r = await D.api("/api/orders", { method: "POST", body: { table: TABLE, key: KEY, lang: D.lang, note: document.getElementById("note").value, items: cartLines().map((l) => ({ id: l.it.id, qty: l.qty })) } });
+      mine.push({ id: r.id, token: r.token, at: Date.now() }); saveMine();
+      cart = {}; saveCart(); render(); D.toast(T("Sent! The kitchen has your order.", "تمام! طلبك وصل المطبخ.")); open("mine");
+    } catch (e) {
+      s.disabled = false;
+      if (e.message === "soldout") { D.toast(T(`Sorry, ${e.data.en} just sold out.`, `للأسف ${e.data.ar} خلص.`)); data = await D.menu(`?t=${encodeURIComponent(TABLE)}&k=${encodeURIComponent(KEY)}`); render(); cartView(); }
+      else if (e.message === "closed") D.toast(T("Table ordering is paused: please ask the staff.", "الطلب من الترابيزة متوقف، اطلب من الويتر."));
+      else D.toast(T("That didn't go through. Please try again or call the waiter.", "الطلب موصلش، جرب تاني أو نادي الويتر."));
+    }
+  }
+  async function mineView(quiet) {
+    const got = await Promise.all(mine.map((o) => D.api(`/api/orders/${o.id}?t=${o.token}`).then((j) => j.order).catch(() => null)));
+    if (sheetOpen !== "mine") return;
+    const orders = got.filter((o) => o && o.kind === "order");
+    pane.innerHTML = head(T("My orders", "طلباتي")) +
+      (orders.length ? orders.map((o) => `<div class="mine"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${new Date(o.created_at.replace(" ", "T") + "Z").toLocaleTimeString(D.lang === "ar" ? "ar-EG" : "en-GB", { hour: "2-digit", minute: "2-digit" })}</b><span class="status ${o.status}">${st(o.status)}</span></div>${o.items.map((l) => `<div style="font-size:15px">${l.qty}× ${esc(T(l.en, l.ar))}</div>`).join("")}</div>`).join("")
+        : `<p>${T("Need something? Call the waiter or ask for the bill from here.", "محتاج حاجة؟ نادي الويتر أو اطلب الحساب من هنا.")}</p>`) +
+      `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" type="button" data-call="waiter">${T("Call the waiter", "نادي الويتر")}</button><button class="btn ghost" type="button" data-call="bill">${T("Ask for the bill", "اطلب الحساب")}</button><button class="btn ghost" type="button" id="see-bill">${T("See the bill", "شوف الحساب")}</button></div>`;
+    pane.querySelectorAll("[data-call]").forEach((b) => (b.onclick = () => call(b.dataset.call)));
+    document.getElementById("see-bill").onclick = () => open("bill");
+    if (!quiet) pane.querySelector(".x").focus();
+  }
+  async function call(kind) {
+    try { await D.api("/api/orders", { method: "POST", body: { table: TABLE, key: KEY, kind, lang: D.lang } }); D.toast(kind === "bill" ? T("The bill is on its way.", "الحساب جاي حالاً.") : T("A waiter is coming.", "الويتر جاي حالاً.")); }
+    catch (e) { D.toast(T("Couldn't reach the staff, please wave to us.", "مقدرناش نوصل للطاقم، شاور لنا من فضلك.")); }
+  }
+  async function billView(quiet) {
+    let b;
+    try { b = (await D.api(`/api/bill?t=${encodeURIComponent(TABLE)}&k=${encodeURIComponent(KEY)}`)).bill; } catch (e) { return; }
+    if (sheetOpen !== "bill") return;
+    const lines = {};
+    b.orders.forEach((o) => o.items.forEach((l) => { const k = l.id; lines[k] = lines[k] || { ...l, qty: 0, line: 0 }; lines[k].qty += l.qty; lines[k].line += l.line; }));
+    pane.innerHTML = head(T("The bill", "الحساب") + ` · ${T("Table", "ترابيزة")} ${esc(TABLE)}`) +
+      (Object.values(lines).map((l) => `<div class="line"><span>${l.qty}× ${esc(T(l.en, l.ar))}</span><span></span><span class="p">${D.money(l.line)}</span></div>`).join("") || `<p>${T("Nothing on the bill yet.", "لسه مفيش حاجة على الحساب.")}</p>`) +
+      (b.service ? `<div class="tot small"><span>${T("Service", "خدمة")} ${b.service_pct}%</span><span>${D.money(b.service)}</span></div>` : "") +
+      (b.vat ? `<div class="tot small"><span>${T("VAT", "ضريبة")} ${b.vat_pct}%</span><span>${D.money(b.vat)}</span></div>` : "") +
+      `<div class="tot"><span>${T("Total", "الإجمالي")}</span><span>${D.money(b.total)}</span></div>
+      <button class="btn" type="button" data-call="bill" style="width:100%">${T("Ask for the bill", "اطلب الحساب")}</button>`;
+    pane.querySelector("[data-call]").onclick = () => call("bill");
+    if (!quiet) pane.querySelector(".x").focus();
+  }
+
+  // highlight the chip of the section on screen
+  let io;
+  function spy() {
+    io && io.disconnect();
+    const chips = [...document.querySelectorAll("#chips a")];
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) chips.forEach((a) => { const on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) { const bar = a.parentElement; bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" }); } }); }), { rootMargin: "-130px 0px -65% 0px" });
+    document.querySelectorAll(".msec").forEach((s) => io.observe(s));
+  }
+  render();
+  // jump to #category once the fonts have settled, so the page doesn't shift under the jump
+  if (location.hash) { const go = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant", block: "start" }); go(); document.fonts.ready.then(() => setTimeout(go, 60)); }
+  document.addEventListener("diablo:lang", () => { render(); if (sheetOpen) open(sheetOpen); });
+  // keep "sold out" fresh while the guest browses
+  if (TABLE) setInterval(async () => { if (sheetOpen) return; try { const j = await D.menu(`?t=${encodeURIComponent(TABLE)}&k=${encodeURIComponent(KEY || "")}`); if (j.menu.ver !== data.menu.ver || j.site.ordering !== data.site.ordering) { data = j; render(); } } catch (e) {} }, 60000);
+})();
+</script>
+</body>
+</html>

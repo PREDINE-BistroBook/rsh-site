@@ -1,0 +1,27 @@
+name = "diablo-cafe"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Custom domain: uncomment once the domain is bought and added as a zone on our Cloudflare account
+# (keep it in our account, never the client's: playbook Step 3).
+# routes = [
+#   { pattern = "diablocafe.com", custom_domain = true },
+#   { pattern = "www.diablocafe.com", custom_domain = true },
+# ]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+# Orders, staff logins, the live menu, settings. The deploy workflow creates the database on first run and writes
+# its id here; locally `wrangler dev --local` uses a throwaway copy.
+[[d1_databases]]
+binding = "DB"
+database_name = "diablo-cafe"
+database_id = "00000000-0000-0000-0000-000000000000"   # replaced at deploy
+
+# Secrets (never committed), set with `npx wrangler secret put NAME` or by the deploy workflow:
+#   SESSION_SECRET, ADMIN_BOOTSTRAP_USER, ADMIN_BOOTSTRAP_PASSWORD
+[vars]
+SITE_URL = "https://diablo-cafe.workers.dev"   # becomes the custom domain once it exists (used in the QR codes)

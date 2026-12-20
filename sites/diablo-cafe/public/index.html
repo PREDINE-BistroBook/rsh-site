@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diablo Cafe & Restaurant · ديابلو كافيه</title>
+<meta name="description" content="Diablo Cafe & Restaurant, Sheraton Al Matar, Cairo. Breakfast, pizza, burgers, coffee, shakes and more — since 2002.">
+<meta name="theme-color" content="#1e3529">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"></header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1 id="h1"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="cta" id="cta"></div>
+      <p class="est">EST. 2002</p>
+    </div>
+    <img class="seal" src="img/logo.png" alt="Diablo Cafe & Restaurant" width="360" height="360">
+  </section>
+  <section class="wrap">
+    <h2 class="script" id="h-menu"></h2>
+    <p class="sub" id="s-menu"></p>
+    <div class="cats" id="cats"></div>
+  </section>
+  <section class="wrap" id="visit">
+    <h2 class="script" id="h-visit"></h2>
+    <div class="visit" id="visit-cards"></div>
+  </section>
+</main>
+<footer class="foot"><img src="img/logo.png" alt=""><div id="foot"></div></footer>
+<script src="app.js"></script>
+<script>
+(async function () {
+  const D = Diablo, T = D.T, esc = D.esc;
+  const CATS = [["breakfast", "breakfast"], ["pizza", "pizza"], ["burger", "burger"], ["pasta", "pasta"], ["chicken", "mains"], ["sandwiches", "sandwiches"], ["sweets", "sweets"], ["hot-drinks", "hot-drinks"], ["milkshake", "milkshake"], ["frappe", "iced-coffee"], ["fresh-juices", "fresh-juices"], ["cocktail", "cocktail"]];
+  let data = await D.menu();
+  function render() {
+    const s = data.site;
+    D.header("home");
+    document.title = T("Diablo Cafe & Restaurant · Cairo", "ديابلو كافيه ومطعم · القاهرة");
+    document.getElementById("h1").innerHTML = T("Delicious<span>MENU</span>", "أكل حلو<span>وقعدة أحلى</span>");
+    document.getElementById("lead").textContent = T("Breakfast to late night in Sheraton Al Matar: pizza, burgers, grills, waffles, coffee, shakes and cocktails. Since 2002.", "من الفطار لآخر الليل في شيراتون المطار: بيتزا، برجر، مشويات، وافل، قهوة، ميلك شيك وكوكتيلات. من ٢٠٠٢.");
+    document.getElementById("cta").innerHTML =
+      `<a class="btn" href="menu.html">${T("See the menu", "شوف المنيو")}</a>` +
+      `<a class="btn ghost" href="${D.wa(s.reservations, T("Hello Diablo, I'd like to book a table", "أهلاً ديابلو، عايز أحجز ترابيزة"))}" target="_blank" rel="noopener">${D.ICON.wa}${T("Book a table", "احجز ترابيزة")}</a>` +
+      `<a class="btn ghost" href="${esc(s.maps)}" target="_blank" rel="noopener">${D.ICON.pin}${T("Find us", "اللوكيشن")}</a>`;
+    document.getElementById("h-menu").textContent = T("Our menu", "المنيو");
+    document.getElementById("s-menu").textContent = T("At the café? Scan the QR code on your table and order straight from your phone.", "في الكافيه؟ امسح الكود اللي على الترابيزة واطلب من موبايلك على طول.");
+    const names = Object.fromEntries(data.menu.categories.map((c) => [c.id, c]));
+    document.getElementById("cats").innerHTML = CATS.filter(([id]) => names[id]).map(([id, img]) => `<a href="menu.html#${id}"><img src="img/cat/${img}.webp" alt="${esc(T(names[id].en, names[id].ar))}" loading="lazy" width="260" height="368"></a>`).join("");
+    document.getElementById("h-visit").textContent = T("Visit us", "زورونا");
+    const hours = T(s.hours_en, s.hours_ar);
+    document.getElementById("visit-cards").innerHTML =
+      `<div class="card frame"><h3>${T("Where", "العنوان")}</h3><p>${esc(T(s.address_en, s.address_ar))}</p><div class="row"><a class="btn sm ghost" href="${esc(s.maps)}" target="_blank" rel="noopener">${D.ICON.pin}${T("Open in Maps", "افتح الخريطة")}</a></div>${hours ? `<p style="margin-top:12px">${esc(hours)}</p>` : ""}</div>` +
+      `<div class="card frame"><h3>${T("Reservations", "الحجز")}</h3><p>${T("Message us on WhatsApp and we'll keep a table for you.", "ابعتلنا واتساب ونجهزلك ترابيزة.")}</p><div class="row"><a class="btn sm" href="${D.wa(s.reservations)}" target="_blank" rel="noopener">${D.ICON.wa}WhatsApp</a></div></div>` +
+      `<div class="card frame"><h3>${T("Follow & listen", "تابعنا")}</h3><p>${T("New dishes and offers first on Instagram, and Diablo's all-day playlist on Spotify.", "الجديد والعروض على انستجرام، وبلاي ليست ديابلو على سبوتيفاي.")}</p><div class="row"><a class="btn sm ghost" href="${esc(s.instagram)}" target="_blank" rel="noopener">${D.ICON.ig}Instagram</a><a class="btn sm ghost" href="${esc(s.facebook)}" target="_blank" rel="noopener">Facebook</a><a class="btn sm ghost" href="${esc(s.spotify)}" target="_blank" rel="noopener">Spotify</a></div></div>` +
+      `<div class="card frame"><h3>${T("Tell us", "رأيك يهمنا")}</h3><p>${T("Complaints and suggestions go straight to the management.", "الشكاوى والاقتراحات بتوصل للإدارة على طول.")}</p><div class="row"><a class="btn sm ghost" href="${D.wa(s.complaints)}" target="_blank" rel="noopener">${D.ICON.wa}${T("Send a note", "ابعت رأيك")}</a></div></div>`;
+    document.getElementById("foot").textContent = T("Diablo Cafe & Restaurant · Sheraton Al Matar, Cairo · Est. 2002", "ديابلو كافيه ومطعم · شيراتون المطار، القاهرة · منذ ٢٠٠٢");
+  }
+  render();
+  document.addEventListener("diablo:lang", render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff · Diablo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e3529">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; max-width: 1400px; margin: 0 auto; }
+  .tabs button { flex: none; border: 1px solid rgba(243,236,222,.25); background: none; border-radius: 99px; padding: 8px 16px; min-height: 40px; cursor: pointer; font-weight: 600; }
+  .tabs button[aria-selected="true"] { background: var(--cream); color: var(--g900); }
+  .tabs .badge { background: var(--bad); color: #111; border-radius: 99px; padding: 0 7px; font-size: 12px; margin-inline-start: 4px; }
+  #view { max-width: 1400px; margin: 0 auto; padding: 0 16px 60px; }
+  .board { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); align-items: start; }
+  @media (max-width: 1000px) { .board { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .board { grid-template-columns: 1fr; } }
+  .col h3 { margin: 6px 0 8px; font-size: 16px; display: flex; justify-content: space-between; }
+  .tk { background: rgba(23,43,34,.75); border: 1px solid rgba(243,236,222,.18); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .tk.fresh { border-color: var(--warn); box-shadow: 0 0 0 2px rgba(233,196,106,.35); }
+  .tk .h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tk .h b { font-size: 22px; }
+  .tk .h small { color: var(--muted); }
+  .tk ul { margin: 8px 0; padding-inline-start: 18px; }
+  .tk .nt { background: rgba(233,196,106,.15); border-radius: 8px; padding: 6px 8px; font-size: 14px; margin: 6px 0; }
+  .tk .b { display: flex; gap: 6px; flex-wrap: wrap; }
+  .calls { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 14px; }
+  .call { background: var(--warn); color: #222; border-radius: 12px; padding: 10px 14px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+  .call.bill { background: #8ab4f8; }
+  .call button { border: 0; border-radius: 99px; padding: 6px 12px; cursor: pointer; font-weight: 700; }
+  table.m { width: 100%; border-collapse: collapse; }
+  table.m td, table.m th { padding: 6px 4px; border-bottom: 1px solid rgba(243,236,222,.1); text-align: start; vertical-align: middle; }
+  table.m input[type=text], table.m input[type=number] { min-height: 36px; padding: 6px 8px; }
+  table.m input[type=number] { width: 100px; }
+  details.cat { border: 1px solid rgba(243,236,222,.15); border-radius: 12px; margin: 10px 0; padding: 6px 12px; }
+  details.cat summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+  .qrgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .qrgrid canvas { width: 100%; height: auto; border-radius: 6px; }
+  .grid2 { display: grid; gap: 0 18px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+  .login { max-width: 380px; margin: 60px auto; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 16px; }
+  .stats div { background: rgba(23,43,34,.7); border-radius: 12px; padding: 10px 16px; }
+  .stats b { display: block; font-size: 22px; color: var(--tan2); }
+  @media print { header, .tabs, .noprint { display: none !important; } body { background: #fff; } .qrgrid { grid-template-columns: repeat(3, 1fr); } .qrgrid > div { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="top"></header>
+<div class="tabs" id="tabs" role="tablist" hidden></div>
+<main id="view"></main>
+<script src="app.js"></script>
+<script src="qrcode.min.js"></script>
+<script>
+(function () {
+  const D = Diablo, T = D.T, esc = D.esc, $ = (s) => document.querySelector(s);
+  let me = null, tab = "orders", timer = null, seen = new Set(), sound = false, firstLoad = true;
+  const ST = { new: ["New", "جديد"], preparing: ["Preparing", "بيتحضر"], ready: ["Ready", "جاهز"], served: ["Served", "اتقدم"], cancelled: ["Cancelled", "اتلغى"] };
+  const st = (s) => T(...ST[s]);
+  const ago = (sql) => { const m = Math.max(0, Math.round((Date.now() - new Date(sql.replace(" ", "T") + "Z")) / 60000)); return m < 1 ? T("now", "دلوقتي") : T(m + " min", m + " د"); };
+  const owner = () => me && me.role === "owner";
+
+  function header() {
+    D.header("", me ? `<span class="tablepill">${esc(me.name || me.username)}</span>` : "");
+    const nav = document.querySelector(".top nav");
+    nav.querySelectorAll("a").forEach((a) => a.remove());
+    if (me) { const b = document.createElement("button"); b.className = "lang"; b.type = "button"; b.textContent = T("Sign out", "خروج"); b.onclick = async () => { await D.api("/api/staff/logout", { method: "POST" }); location.reload(); }; nav.appendChild(b); }
+  }
+  function tabs() {
+    const list = [["orders", "Orders", "الطلبات"], ["tables", "Bills", "الحسابات"], ["menu", "Menu", "المنيو"], ["qr", "QR codes", "أكواد QR"]].concat(owner() ? [["settings", "Settings", "الإعدادات"], ["team", "Team", "الفريق"]] : []);
+    const el = $("#tabs"); el.hidden = false;
+    el.innerHTML = list.map(([k, en, ar]) => `<button role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}">${T(en, ar)}${k === "orders" ? '<span class="badge" id="nb" hidden></span>' : ""}</button>`).join("");
+    el.querySelectorAll("button").forEach((b) => (b.onclick = () => go(b.dataset.tab)));
+  }
+  function go(t) { tab = t; clearInterval(timer); tabs(); ({ orders, tables, menu, qr, settings, team })[t](); }
+
+  // ---------- sign in ----------
+  function loginView() {
+    header();
+    $("#view").innerHTML = `<form class="login card frame" id="lf"><h3>${T("Staff sign-in", "دخول الطاقم")}</h3>
+      <label class="f" for="u">${T("Username", "اسم المستخدم")}</label><input type="text" id="u" autocomplete="username" required>
+      <label class="f" for="p">${T("Password", "كلمة السر")}</label><input type="password" id="p" autocomplete="current-password" required>
+      <p id="le" role="alert" style="color:var(--bad)"></p><button class="btn" style="width:100%">${T("Sign in", "دخول")}</button></form>`;
+    $("#lf").onsubmit = async (e) => {
+      e.preventDefault();
+      try { me = (await D.api("/api/staff/login", { method: "POST", body: { username: $("#u").value, password: $("#p").value } })).admin; boot(); }
+      catch (err) { $("#le").textContent = err.message === "slow_down" ? T("Too many tries. Wait 10 minutes.", "محاولات كتير، استنى ١٠ دقايق.") : T("Wrong username or password.", "اسم المستخدم أو كلمة السر غلط."); }
+    };
+  }
+
+  // ---------- orders board ----------
+  function beep() {
+    if (!sound) return;
+    try { const c = new (window.AudioContext || window.webkitAudioContext)(); [0, .18].forEach((t) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.25, c.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t + .15); o.start(c.currentTime + t); o.stop(c.currentTime + t + .16); }); } catch (e) {}
+  }
+  async function orders() {
+    if (me.role === "platform") return stats();
+    const v = $("#view");
+    v.innerHTML = `<div class="noprint" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm ghost" type="button" id="snd">${sound ? T("🔔 Sound on", "🔔 الصوت شغال") : T("🔕 Turn sound on", "🔕 شغل الصوت")}</button><span style="color:var(--muted);font-size:14px">${T("Updates every 5 seconds.", "بيتحدث كل ٥ ثواني.")}</span></div><div id="calls" class="calls"></div><div class="board" id="board"></div>`;
+    $("#snd").onclick = () => { sound = !sound; beep(); orders(); };
+    const load = async () => {
+      let j; try { j = await D.api("/api/staff/orders"); } catch (e) { if (e.status === 401) return loginView(); return; }
+      if (tab !== "orders") return;
+      const list = j.orders;
+      const fresh = list.filter((o) => !seen.has(o.id));
+      if (!firstLoad && fresh.some((o) => o.status === "new")) beep();
+      list.forEach((o) => seen.add(o.id)); firstLoad = false;
+      const calls = list.filter((o) => o.kind !== "order" && o.status === "new");
+      $("#calls").innerHTML = calls.map((c) => `<div class="call ${c.kind}">${T("Table", "ترابيزة")} ${esc(c.table_no)} · ${c.kind === "bill" ? T("wants the bill", "عايز الحساب") : T("calls the waiter", "بينادي الويتر")} · ${ago(c.created_at)}<button type="button" data-done="${c.id}">${T("Done", "تم")}</button></div>`).join("");
+      const ords = list.filter((o) => o.kind === "order");
+      const nb = $("#nb"); const nNew = ords.filter((o) => o.status === "new").length + calls.length; if (nb) { nb.hidden = !nNew; nb.textContent = nNew; }
+      document.title = (nNew ? `(${nNew}) ` : "") + "Staff · Diablo";
+      const col = (key, title, next, nextLabel) => { const os = ords.filter((o) => (key === "served" ? o.status === "served" && !o.paid : o.status === key)); return `<div class="col"><h3><span>${title}</span><span>${os.length}</span></h3>${os.map((o) => ticket(o, next, nextLabel)).join("") || `<p style="color:var(--muted)">—</p>`}</div>`; };
+      $("#board").innerHTML = col("new", T("New", "جديد"), "preparing", T("Start", "ابدأ")) + col("preparing", T("Preparing", "بيتحضر"), "ready", T("Ready", "جاهز")) + col("ready", T("Ready to serve", "جاهز للتقديم"), "served", T("Served", "اتقدم")) + col("served", T("Served, not paid", "اتقدم ولسه مدفعش"), null, "");
+      v.querySelectorAll("[data-next]").forEach((b) => (b.onclick = () => setOrder(b.dataset.id, { status: b.dataset.next }, load)));
+      v.querySelectorAll("[data-cancel]").forEach((b) => (b.onclick = () => { if (confirm(T("Cancel this order?", "إلغاء الطلب ده؟"))) setOrder(b.dataset.cancel, { status: "cancelled" }, load); }));
+      v.querySelectorAll("[data-done]").forEach((b) => (b.onclick = () => setOrder(b.dataset.done, { status: "served" }, load)));
+      v.querySelectorAll("[data-bill]").forEach((b) => (b.onclick = () => { tab = "tables"; tabs(); tables(b.dataset.bill); }));
+    };
+    const ticket = (o, next, nextLabel) => `<div class="tk ${o.status === "new" ? "fresh" : ""}"><div class="h"><b>${T("Table", "ترابيزة")} ${esc(o.table_no)}</b><small>${ago(o.created_at)}</small></div>
+      <ul>${o.items.map((l) => `<li><b>${l.qty}×</b> ${esc(T(l.en, l.ar))}</li>`).join("")}</ul>${o.note ? `<div class="nt">${esc(o.note)}</div>` : ""}
+      <div class="b">${next ? `<button class="btn sm" type="button" data-id="${o.id}" data-next="${next}">${nextLabel}</button>` : `<button class="btn sm" type="button" data-bill="${esc(o.table_no)}">${T("Bill", "الحساب")} · ${D.money(o.subtotal)}</button>`}${o.status === "new" ? `<button class="btn sm ghost" type="button" data-cancel="${o.id}">${T("Cancel", "إلغاء")}</button>` : ""}</div></div>`;
+    await load(); timer = setInterval(load, 5000);
+  }
+  async function setOrder(id, patch, then) { try { await D.api("/api/staff/orders/" + id, { method: "POST", body: patch }); } catch (e) { D.toast(T("Didn't save, try again.", "متسجلش، جرب تاني.")); } then && then(); }
+
+  // ---------- bills per table ----------
+  async function tables(openNo) {
+    const v = $("#view");
+    const j = await D.api("/api/staff/orders");
+    const nos = [...new Set(j.orders.filter((o) => o.kind === "order" && !o.paid && o.status !== "cancelled").map((o) => o.table_no))].sort((a, b) => a - b);
+    v.innerHTML = `<p class="sub">${T("Tables with something unpaid today. Open one to see the bill and close it when they pay.", "الترابيزات اللي عليها حساب النهاردة. افتح الترابيزة وشوف الحساب واقفله لما يدفعوا.")}</p><div class="stats">${nos.map((n) => `<button class="btn ghost" type="button" data-t="${esc(n)}">${T("Table", "ترابيزة")} ${esc(n)}</button>`).join("") || `<p>${T("No open bills.", "مفيش حسابات مفتوحة.")}</p>`}</div><div id="bill"></div>`;
+    v.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => bill(b.dataset.t)));
+    if (openNo) bill(openNo);
+  }
+  async function bill(no) {
+    const b = (await D.api("/api/staff/bill/" + encodeURIComponent(no))).bill;
+    const lines = {}; b.orders.forEach((o) => o.items.forEach((l) => { lines[l.id] = lines[l.id] || { ...l, qty: 0, line: 0 }; lines[l.id].qty += l.qty; lines[l.id].line += l.line; }));
+    $("#bill").innerHTML = `<div class="card frame" style="max-width:520px"><h3>${T("Table", "ترابيزة")} ${esc(no)}</h3>${Object.values(lines).map((l) => `<div class="line"><span>${l.qty}× ${esc(T(l.en, l.ar))}</span><span></span><span class="p">${D.money(l.line)}</span></div>`).join("")}
+      ${b.service ? `<div class="tot small"><span>${T("Service", "خدمة")} ${b.service_pct}%</span><span>${D.money(b.service)}</span></div>` : ""}${b.vat ? `<div class="tot small"><span>${T("VAT", "ضريبة")} ${b.vat_pct}%</span><span>${D.money(b.vat)}</span></div>` : ""}
+      <div class="tot"><span>${T("Total", "الإجمالي")}</span><span>${D.money(b.total)}</span></div>
+      <div class="row" style="display:flex;gap:8px"><button class="btn" type="button" id="paid">${T("Paid: close the table", "اتدفع: اقفل الترابيزة")}</button><button class="btn ghost" type="button" onclick="window.print()">${T("Print", "طباعة")}</button></div></div>`;
+    $("#paid").onclick = async () => { if (!confirm(T(`Close table ${no} as paid (${D.money(b.total)})?`, `تقفل ترابيزة ${no} على إنها دفعت (${D.money(b.total)})؟`))) return; await D.api("/api/staff/bill/" + encodeURIComponent(no), { method: "POST" }); D.toast(T("Table closed.", "الترابيزة اتقفلت.")); tables(); };
+  }
+
+  // ---------- menu editor ----------
+  let M = null;
+  async function menu() {
+    M = (await D.api("/api/staff/menu")).menu;
+    const v = $("#view"), own = owner();
+    v.innerHTML = `<p class="sub">${own ? T("Change names and prices (in pounds), mark dishes sold out or hide them, then Save. Guests see it within a minute.", "غير الأسماء والأسعار (بالجنيه)، علّم الأصناف الخلصانة أو اخفيها، وبعدين احفظ. الزباين هيشوفوا التغيير خلال دقيقة.") : T("Tick a dish as sold out: guests can't order it until you untick it.", "علّم الصنف الخلصان: الزباين مش هيقدروا يطلبوه لحد ما تشيل العلامة.")}</p>
+      <div style="display:flex;gap:8px;margin-bottom:8px" class="noprint"><input type="text" id="q" placeholder="${T("Search…", "بحث…")}" style="max-width:280px"><button class="btn" type="button" id="save">${T("Save", "حفظ")}</button></div><div id="cats"></div>`;
+    const draw = () => {
+      const q = $("#q").value.trim().toLowerCase();
+      $("#cats").innerHTML = M.categories.map((c, ci) => {
+        const its = c.items.map((i, ii) => ({ i, ii })).filter(({ i }) => !q || (i.en + " " + i.ar).toLowerCase().includes(q));
+        if (q && !its.length) return "";
+        return `<details class="cat" ${q ? "open" : ""}><summary>${esc(c.en)} · ${esc(c.ar)} <small style="color:var(--muted)">(${c.items.length})</small></summary><table class="m"><thead><tr><th>${T("English", "إنجليزي")}</th><th>${T("Arabic", "عربي")}</th><th>${T("Price", "السعر")}</th><th>${T("Sold out", "خلصان")}</th>${own ? `<th>${T("Hidden", "مخفي")}</th><th></th>` : ""}</tr></thead><tbody>
+          ${its.map(({ i, ii }) => `<tr data-c="${ci}" data-i="${ii}"><td>${own ? `<input type="text" data-f="en" value="${esc(i.en)}" aria-label="English name">` : esc(i.en)}</td><td>${own ? `<input type="text" data-f="ar" value="${esc(i.ar)}" dir="rtl" aria-label="Arabic name">` : esc(i.ar)}</td>
+            <td>${own ? `<input type="number" step="0.01" min="0" data-f="price" value="${(i.price / 100).toFixed(2)}" aria-label="Price">` : D.money(i.price)}</td>
+            <td><input type="checkbox" data-f="soldout" ${i.soldout ? "checked" : ""} aria-label="Sold out"></td>${own ? `<td><input type="checkbox" data-f="hidden" ${i.hidden ? "checked" : ""} aria-label="Hidden"></td><td><button class="btn sm ghost" type="button" data-del>✕</button></td>` : ""}</tr>`).join("")}
+          </tbody></table>${own ? `<button class="btn sm ghost" type="button" data-add="${ci}" style="margin:8px 0">+ ${T("Add a dish", "أضف صنف")}</button>` : ""}</details>`;
+      }).join("");
+      $("#cats").querySelectorAll("tr[data-c]").forEach((tr) => {
+        const it = M.categories[tr.dataset.c].items[tr.dataset.i];
+        tr.querySelectorAll("[data-f]").forEach((inp) => (inp.onchange = () => { const f = inp.dataset.f; it[f] = inp.type === "checkbox" ? inp.checked : f === "price" ? Math.round(parseFloat(inp.value || "0") * 100) : inp.value; if (!own && f === "soldout") save(); }));
+        const del = tr.querySelector("[data-del]"); if (del) del.onclick = () => { if (confirm(T("Delete " + it.en + "?", "مسح " + it.ar + "؟"))) { M.categories[tr.dataset.c].items.splice(tr.dataset.i, 1); draw(); } };
+      });
+      $("#cats").querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => { const c = M.categories[b.dataset.add]; c.items.push({ id: c.id + "-" + Date.now().toString(36), en: "New dish", ar: "صنف جديد", price: 0, desc_en: "", desc_ar: "" }); draw(); $("#cats").querySelectorAll("details")[b.dataset.add].open = true; }));
+    };
+    const save = async () => { try { M = (await D.api("/api/staff/menu", { method: "PUT", body: { menu: M, ver: M.ver } })).menu; D.toast(T("Saved.", "اتحفظ.")); } catch (e) { D.toast(e.message === "stale" ? T("Someone else changed the menu: reload the page.", "حد تاني عدل المنيو، اعمل ريفريش.") : T("Didn't save.", "متسجلش.")); } };
+    $("#q").oninput = draw; $("#save").onclick = save; draw();
+  }
+
+  // ---------- QR codes ----------
+  async function qr() {
+    const j = await D.api("/api/staff/site"), s = j.site, BASE = j.base.replace(/\/$/, "");
+    const v = $("#view");
+    v.innerHTML = `<div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" type="button" onclick="window.print()">${T("Print all", "اطبع الكل")}</button><span class="sub" style="margin:auto 0">${s.tables.length ? T(`${s.tables.length} tables. Each code opens the menu with ordering for that table.`, `${s.tables.length} ترابيزة. كل كود بيفتح المنيو والطلب للترابيزة دي.`) : T("No tables yet: the owner sets the number in Settings.", "مفيش ترابيزات لسه، صاحب المكان يحدد العدد من الإعدادات.")}</span></div>
+      <div class="qrgrid">${[{ no: "", url: BASE + "/menu.html" }].concat(s.tables.map((t) => ({ no: t.no, url: `${BASE}/t/${t.no}/${t.key}` }))).map((t) => `<div><canvas data-url="${esc(t.url)}" data-no="${esc(t.no)}"></canvas><button class="btn sm ghost noprint" type="button" data-dl style="margin-top:6px;width:100%">PNG</button></div>`).join("")}</div>`;
+    v.querySelectorAll("canvas").forEach((c) => paint(c, c.dataset.url, c.dataset.no));
+    v.querySelectorAll("[data-dl]").forEach((b) => (b.onclick = () => { const c = b.previousElementSibling; c.toBlob((bl) => { const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "diablo-" + (c.dataset.no ? "table-" + c.dataset.no : "menu") + ".png"; a.click(); }); }));
+  }
+  // The table card in Diablo's colours: green, cream double frame, the name, the code, the table number.
+  function paint(canvas, url, no) {
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    const N = q.getModuleCount(), W = 1000, H = 1400, scale = Math.floor(560 / N), side = scale * N, ox = (W - side) / 2, top = 300;
+    canvas.width = W; canvas.height = H; const g = canvas.getContext("2d");
+    g.fillStyle = "#1e3529"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#f3ecde"; g.lineWidth = 4; g.strokeRect(30, 30, W - 60, H - 60); g.lineWidth = 1.5; g.strokeRect(46, 46, W - 92, H - 92);
+    g.textAlign = "center"; g.fillStyle = "#f3ecde";
+    g.font = "600 96px Cinzel, Georgia, serif"; g.fillText("DIABLO", W / 2, 165);
+    g.fillStyle = "#bba27b"; g.font = "500 30px Cairo, sans-serif"; g.fillText("CAFE & RESTAURANT  ·  EST. 2002", W / 2, 220);
+    g.fillStyle = "#ffffff"; g.fillRect(ox - 28, top - 28, side + 56, side + 56);
+    g.fillStyle = "#000"; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (q.isDark(r, c)) g.fillRect(ox + c * scale, top + r * scale, scale, scale);
+    const below = top + side + 28;
+    g.fillStyle = "#f3ecde";
+    if (no) { g.font = "700 150px Cairo, sans-serif"; g.fillText(no, W / 2, below + 175); g.fillStyle = "#bba27b"; g.font = "600 36px Cairo, sans-serif"; g.fillText("TABLE  ·  ترابيزة", W / 2, below + 230); }
+    else { g.font = "700 90px Cairo, sans-serif"; g.fillText("MENU · المنيو", W / 2, below + 140); }
+    g.fillStyle = "#d9d1c0"; g.font = "500 32px Cairo, sans-serif"; g.fillText(no ? "Scan to order  ·  امسح واطلب" : "Scan for the menu  ·  امسح للمنيو", W / 2, H - 90);
+  }
+
+  // ---------- settings (owner) ----------
+  async function settings() {
+    const s = (await D.api("/api/staff/site")).site, v = $("#view");
+    const f = (k, en, ar, type = "text", extra = "") => `<label class="f" for="s-${k}">${T(en, ar)}</label><input type="${type}" id="s-${k}" value="${esc(s[k])}" ${extra}>`;
+    v.innerHTML = `<form id="sf" class="card frame" style="max-width:900px">
+      <label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px"><input type="checkbox" id="s-ordering" ${s.ordering ? "checked" : ""} style="width:22px;height:22px"> ${T("Guests can order from the table", "الزباين يقدروا يطلبوا من الترابيزة")}</label>
+      <div class="grid2">${f("table_count", "Number of tables", "عدد الترابيزات", "number", 'min="0" max="80"').replace(`value="undefined"`, `value="${s.tables.length}"`)}
+      ${f("service_pct", "Service charge %", "نسبة الخدمة %", "number", 'min="0" max="30" step="0.5"')}${f("vat_pct", "VAT % (0 if prices include it)", "الضريبة % (٠ لو الأسعار شاملة)", "number", 'min="0" max="30" step="0.5"')}
+      ${f("hours_en", "Opening hours (English)", "مواعيد العمل (إنجليزي)")}${f("hours_ar", "Opening hours (Arabic)", "مواعيد العمل (عربي)", "text", 'dir="rtl"')}
+      ${f("reservations", "Reservations WhatsApp", "واتساب الحجز", "tel")}${f("complaints", "Complaints WhatsApp", "واتساب الشكاوى", "tel")}
+      ${f("address_en", "Address (English)", "العنوان (إنجليزي)")}${f("address_ar", "Address (Arabic)", "العنوان (عربي)", "text", 'dir="rtl"')}
+      ${f("maps", "Google Maps link", "لينك الخريطة", "url")}${f("instagram", "Instagram", "انستجرام", "url")}${f("facebook", "Facebook", "فيسبوك", "url")}${f("spotify", "Spotify playlist", "بلاي ليست سبوتيفاي", "url")}</div>
+      <p style="color:var(--muted);font-size:14px">${T("Adding tables keeps the codes you already printed. Lowering the number switches the last ones off.", "زيادة الترابيزات مش بتغير الأكواد المطبوعة. تقليل العدد بيقفل آخر ترابيزات.")}</p>
+      <button class="btn">${T("Save", "حفظ")}</button></form><div class="stats" id="st"></div>`;
+    $("#s-table_count").value = s.tables.length;
+    $("#sf").onsubmit = async (e) => {
+      e.preventDefault();
+      const b = { ordering: $("#s-ordering").checked, table_count: $("#s-table_count").value };
+      ["service_pct", "vat_pct", "hours_en", "hours_ar", "reservations", "complaints", "address_en", "address_ar", "maps", "instagram", "facebook", "spotify"].forEach((k) => (b[k] = $("#s-" + k).value));
+      try { await D.api("/api/staff/site", { method: "PUT", body: b }); D.toast(T("Saved.", "اتحفظ.")); } catch (err) { D.toast(T("Didn't save.", "متسجلش.")); }
+    };
+    statsInto($("#st"));
+  }
+  async function statsInto(el) {
+    const s = await D.api("/api/staff/stats");
+    el.innerHTML = `<div>${T("Orders today", "طلبات النهاردة")}<b>${s.today.n}</b></div><div>${T("Ordered today", "مبيعات النهاردة")}<b>${D.money(s.today.total)}</b></div><div>${T("Paid today", "اتدفع النهاردة")}<b>${D.money(s.today.paid)}</b></div><div>${T("This month", "الشهر ده")}<b>${D.money(s.month.total)}</b><small>${s.month.n} ${T("orders", "طلب")}</small></div>`;
+  }
+  async function stats() { $("#view").innerHTML = '<div class="stats" id="st"></div>'; statsInto($("#st")); }
+
+  // ---------- team (owner) ----------
+  async function team() {
+    const us = (await D.api("/api/staff/users")).users, v = $("#view");
+    const R = { owner: T("Owner", "المالك"), staff: T("Staff", "طاقم"), platform: T("Platform (numbers only)", "المنصة (أرقام فقط)") };
+    v.innerHTML = `<table class="m" style="max-width:800px"><tbody>${us.map((u) => `<tr><td><b>${esc(u.username)}</b> ${esc(u.name || "")}</td><td>${R[u.role]}</td><td style="color:var(--muted);font-size:13px">${esc(u.last_login || "")}</td><td>${u.id === me.id ? "" : `<button class="btn sm ghost" type="button" data-del="${u.id}">✕</button>`}</td></tr>`).join("")}</tbody></table>
+      <form id="uf" class="card frame" style="max-width:520px;margin-top:16px"><h3>${T("Add a person, or change a password", "أضف شخص أو غير كلمة السر")}</h3>
+      <label class="f" for="nu">${T("Username", "اسم المستخدم")}</label><input type="text" id="nu" required pattern="[a-z0-9._-]{3,40}" autocapitalize="off">
+      <label class="f" for="nn">${T("Name", "الاسم")}</label><input type="text" id="nn">
+      <label class="f" for="nr">${T("Role", "الدور")}</label><select id="nr"><option value="staff">${R.staff}</option><option value="owner">${R.owner}</option><option value="platform">${R.platform}</option></select>
+      <label class="f" for="np">${T("Password (8+ characters)", "كلمة السر (٨ حروف أو أكتر)")}</label><input type="password" id="np" minlength="8" required autocomplete="new-password">
+      <button class="btn" style="margin-top:12px">${T("Save", "حفظ")}</button></form>`;
+    v.querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => { if (confirm(T("Remove this login?", "مسح الحساب ده؟"))) { await D.api("/api/staff/users/" + b.dataset.del, { method: "DELETE" }); team(); } }));
+    $("#uf").onsubmit = async (e) => { e.preventDefault(); try { await D.api("/api/staff/users", { method: "POST", body: { username: $("#nu").value, name: $("#nn").value, role: $("#nr").value, password: $("#np").value } }); D.toast(T("Saved.", "اتحفظ.")); team(); } catch (err) { D.toast(T("Check the username and password.", "راجع اسم المستخدم وكلمة السر.")); } };
+  }
+
+  function boot() { header(); go(me.role === "platform" ? "orders" : tab); }
+  document.addEventListener("diablo:lang", () => (me ? boot() : loginView()));
+  D.api("/api/staff/me").then((j) => { me = j.admin; boot(); }).catch(() => loginView());
+})();
+</script>
+</body>
+</html>
