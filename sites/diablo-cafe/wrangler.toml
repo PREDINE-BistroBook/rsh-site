@@ -24,4 +24,4 @@ database_id = "00000000-0000-0000-0000-000000000000"   # replaced at deploy
 # Secrets (never committed), set with `npx wrangler secret put NAME` or by the deploy workflow:
 #   SESSION_SECRET, ADMIN_BOOTSTRAP_USER, ADMIN_BOOTSTRAP_PASSWORD
 [vars]
-SITE_URL = "https://diablo-cafe.workers.dev"   # becomes the custom domain once it exists (used in the QR codes)
+SITE_URL = ""   # empty = the address the staff screen is opened from (fine for a workers.dev demo); set to the custom domain once it exists, before printing the QR cards
