@@ -4,7 +4,7 @@ A Locali & Ordinazioni build for **Diablo Cafe & Restaurant** (24 El-Rashidy St,
 
 Sources: the café's own menu PDF ("Diablo cafe menu 2025 updated", 42 pages, transcribed into `public/menu.json`: 240 dishes in 24 categories, EN + AR, EGP), their logo and links from linktr.ee/diablocafe, and the category photos from the photo pages of that menu PDF (`public/img/cat/`).
 
-Status: **built and tested locally, not deployed.** No domain yet: buy it, then add it to our Cloudflare account (playbook Step 3: the domain stays in our account).
+Status: **demo live since 2026-12-20 at https://diablo-cafe.hashesha.workers.dev** (Worker `diablo-cafe` and D1 `diablo-cafe` on our Cloudflare account; 10 demo tables; owner login `owner`, password given to Ash in the session, to be changed in *Team*). No domain yet: buy it, then add it to our Cloudflare account (playbook Step 3: the domain stays in our account). If the café doesn't sign, take the demo down: `npx wrangler delete diablo-cafe` (playbook: demos left live cost attention).
 
 ## What it does
 
@@ -34,7 +34,11 @@ Open http://localhost:8787/staff.html, sign in as owner, set the number of table
 
 Tested 2026-12-20 this way: owner sign-in and wrong password, tables and keys, QR redirect, menu with a valid and an invalid table key, order with a forged price (ignored) and with a wrong key (refused), guest status with a wrong token (refused), waiter call de-duplicated, staff API without sign-in (refused), status flow to served, bill with 12% service + 14% VAT (444.97 → 568.14), table closed as paid, stats; then the guest flow on an iPhone-sized browser in Arabic and the staff board, menu editor and QR tab on desktop, with no page errors.
 
-## Deploy (when the domain is bought)
+## Deploy
+
+The demo was deployed from a Claude session with `deploy/build.sh` (embeds `public/` in the Worker, because the session's proxy breaks the Workers Assets upload), then `wrangler deploy` in `deploy/out`. Secrets set with `wrangler secret put`: `SESSION_SECRET`, `ADMIN_BOOTSTRAP_USER`, `ADMIN_BOOTSTRAP_PASSWORD`.
+
+### When the domain is bought
 
 1. Copy `.github/workflows/deploy-osteria.yml` from the `claude` repo as `deploy-diablo.yml` and point it at `sites/diablo-cafe` (database `diablo-cafe`; secrets `CLOUDFLARE_API_TOKEN`, `ADMIN_BOOTSTRAP_PASSWORD`; it generates `SESSION_SECRET`).
 2. Add the domain as a zone in our Cloudflare account, uncomment `routes` in `wrangler.toml`, set `SITE_URL` to it (the QR codes use it: **print the QR cards only after this**).

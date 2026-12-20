@@ -19,7 +19,7 @@ not_found_handling = "404-page"
 [[d1_databases]]
 binding = "DB"
 database_name = "diablo-cafe"
-database_id = "00000000-0000-0000-0000-000000000000"   # replaced at deploy
+database_id = "22255ae1-b549-4187-a3ff-ed02ede85fff"   # the diablo-cafe D1 on our account (created 2026-12-20)
 
 # Secrets (never committed), set with `npx wrangler secret put NAME` or by the deploy workflow:
 #   SESSION_SECRET, ADMIN_BOOTSTRAP_USER, ADMIN_BOOTSTRAP_PASSWORD
